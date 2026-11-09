@@ -35,6 +35,7 @@ Permitir que a profissional conduza o ciclo diário de atendimento — cliente, 
 - [ ] Implementar os ciclos coletivos de Pilates: reservas individuais, capacidade, espera e decisão manual de vaga.
 - [ ] Implementar planos, pacotes, pagamentos pendentes e histórico financeiro básico rastreável.
 - [ ] Entregar uma experiência web responsiva, acessível e consistente com a direção visual validada.
+- [ ] Aplicar critérios transversais de qualidade: cabeçalho operacional consistente, uma fila única e acionável de atenção no Dashboard, leitura temporal enxuta na Agenda, estados explicativos, tipografia disciplinada e microinterações discretas.
 
 ### Out of Scope
 
@@ -72,6 +73,8 @@ Permitir que a profissional conduza o ciclo diário de atendimento — cliente, 
 | Pilates coletivo limitado a quatro participantes | Regra operacional validada para o piloto | ✓ Good |
 | Lista de espera sem promoção automática | A decisão sobre vaga continua humana e rastreável | ✓ Good |
 | Bloquear agendamento quando plano ou pacote estiver alocado | Evita inferir atendimento avulso, cobrança ou exceção não aprovada | ✓ Good |
+| Evoluir a interface por clareza operacional, não por novos recursos | Referências externas reforçam hierarquia, consistência e contexto; não justificam copiar identidade ou ampliar escopo | ✓ Good |
+| Dashboard mantém uma única fila priorizada de atenção | Evita blocos concorrentes e leva cada pendência ao contexto onde ela é resolvida | — Pending |
 
 ## Evolution
 
