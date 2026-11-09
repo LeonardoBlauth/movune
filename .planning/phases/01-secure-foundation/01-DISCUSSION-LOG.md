@@ -53,7 +53,19 @@
 | Extend the prototype directly | Add persistence and access controls around local prototype state. | |
 
 **User's choice:** Agreed with managed services and an independent API.
-**Notes:** Exact providers and frameworks remain a research and planning decision constrained by the technical foundations.
+**Notes:** The owner subsequently approved AWS as the V1 managed foundation: RDS PostgreSQL in `sa-east-1`, Cognito, S3 private storage and SES. Framework choices remain subject to the technical criteria.
+
+---
+
+## Managed-provider selection
+
+| Option | Description | Selected |
+|--------|-------------|----------|
+| AWS foundation | Amazon RDS PostgreSQL in São Paulo, Cognito, S3 private storage and SES, with a Movune-owned API. | ✓ |
+| Rejected managed-platform alternative | An earlier managed Auth/PostgreSQL/Storage recommendation. | |
+
+**User's choice:** AWS; the earlier managed-platform alternative is explicitly rejected.
+**Notes:** This changes the Phase 1 architecture selection only. It does not authorize provisioning, real data storage or a claim of privacy/legal compliance.
 
 ---
 

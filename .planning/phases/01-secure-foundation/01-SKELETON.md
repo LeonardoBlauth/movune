@@ -1,0 +1,59 @@
+# Walking Skeleton — Movune V1
+
+**Phase:** 01 — Secure foundation  
+**Status:** planned; no production or compliance claim
+
+## First proven path
+
+`apps/web/src/main.tsx → App.tsx → foundation-client → apps/api/src/app.ts → foundation-probe → disposable synthetic PostgreSQL`
+
+Plan 11 establishes the reviewed workspace, API toolchain and disposable local PostgreSQL harness. Plan 13 then establishes the complete React + Vite Web runner, including `index.html`, source mount, Playwright and root scripts. Plan 02 is the first vertical, testable tracer after both executable chains. It presents one routed foundation-status control, calls the Movune API, and proves an API-owned synthetic write/read/cleanup. It does not use the dashboard prototype, a real AWS resource, identity data, or a service secret.
+
+## Decision and readiness ledger
+
+| Item | State | Evidence needed before implementation step |
+|---|---|---|
+| D-07 provider and primary region | Resolved: AWS / `sa-east-1` | ADR-0001 records RDS PostgreSQL, Cognito, private S3, SES and API authority; it must not reopen selection. |
+| Web/API framework | Resolved: React + Vite Web / Fastify TypeScript API | G-01 records its technical-criteria rationale before any package installation. |
+| AWS account/IAM/network/encryption/backup/retention/SES | Controlled configuration | Owner and prerequisites in ADR-0001 before provisioning; no resources created by this phase plan. |
+| Access/refresh session duration | Resolved for Phase 1 | Plan 06 proves 15-minute access, refresh of at most 30 days, rotation and revocation with synthetic fixtures. |
+| Cookie, exact CORS and CSRF | Controlled configuration | ADR-0001 values before session routes. |
+| Package source and exact versions | Controlled configuration | Official provenance review before installation. |
+| Local test database | Controlled local harness | Plan 11 uses disposable PostgreSQL 16 with synthetic fixtures, never RDS. |
+| Cognito adapter | Server-only API dependency | Plan 12 wires the modular official client in `app.ts`/`server.ts`; tests inject a fake port. |
+| Invitation delivery | Server-only Movune seam | Plan 12 defines `InvitationDelivery`, an injected synthetic inbox and safe receipts; Plan 04 persists a post-commit outbox bound to the pending membership. Production composition must receive a real future adapter explicitly and cannot choose the fake. |
+| Cognito pre-provisioning contract | Controlled configuration | G-01 records `AllowAdminCreateUserOnly`, `PreventUserExistenceErrors`, API-only administration and `AdminCreateUser` with `MessageAction: SUPPRESS`; Plan 12 proves the descriptor and command against a fake. |
+| Foundation permission matrix | Resolved for Phase 1 | D-03/D-04 contract and Plan 03 tests. |
+| Public sign-up | Resolved: prohibited by D-01 | Plans 04, 05, 08 and 10 prove invitation-only lifecycle. |
+| Personal-session D-04 semantics | Resolved for Phase 1 | Plan 06 proves unit is not applicable to a personal, non-unit-owned resource. |
+
+## Foundation-only permission matrix
+
+| Role / subject | Allowed actions | Explicitly not granted in Phase 1 |
+|---|---|---|
+| Administradora | `foundation.invitation.manage`, `foundation.audit.read`, own-session management | Any patient, Agenda, clinical, finance, offer or specialty action |
+| Profissional | own-session management | Bootstrap, invitation/audit foundation management and all domain actions |
+| Recepção | own-session management | Bootstrap, invitation/audit foundation management and all domain actions |
+| Restricted operator command | First-org bootstrap via server-held one-time capability | Browser, public HTTP, authenticated-admin prerequisite |
+
+Every domain/foundation action is evaluated by D-04. For `identity.session.self`, organization membership, `core.identity` capability, `identity.session.self` permission and `self` responsibility apply. Unit has no semantic resource to evaluate and a supplied unit is ignored/rejected; Plan 06 proves it cannot become an authorization bypass. This exception applies only to personal identity security, never later unit-owned resources.
+
+## Slice sequence
+
+1. Plan 01: AWS-controlled configuration record, package provenance checkpoint and server environment names.
+2. Plan 11: reviewed workspace/API toolchain and disposable synthetic PostgreSQL.
+3. Plan 13: complete React + Vite runner, build entries, Playwright and root scripts.
+4. Plan 02: verified synthetic Web → API → database tracer.
+5. Plan 03: access migration and five-dimension pure policy.
+6. Plan 12: concrete server-only Cognito adapter, fakeable G-01 configuration contract and composition-root injection.
+7. Plan 04: first bootstrap plus authorized organization invitation/resend lifecycle, delivery outbox and recoverable synthetic dispatch proof.
+8. Plan 05: bound activation and non-enumerating recovery.
+9. Plan 06: sessions, rotation, revocation and observable login rate limit.
+10. Plan 07: API effective-access bootstrap and denials.
+11. Plan 08: public identity routes.
+12. Plan 09: authenticated shell, unit context and personal sessions UI.
+13. Plan 10: browser security regression and CI.
+
+## Deferred boundary
+
+No client, Agenda, specialty, clinical, document upload, offer, finance, integration, public signup, or generic role/domain permission behavior belongs to this skeleton. Private S3 and SES are planned AWS capabilities only; this phase neither provisions them nor claims real delivery or legal compliance. The synthetic inbox validates the Movune-owned delivery boundary only and is not an SES sender.

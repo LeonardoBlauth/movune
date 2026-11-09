@@ -26,7 +26,7 @@ Define and implement the secure base for the first real Movune user: an organiza
 
 ### Technical foundation
 - **D-06:** Keep independent web and API applications. The API owns domain enforcement, authorization, persistence and auditability; the web app owns presentation and local interaction state. — **Reversibility:** costly — replacing this boundary later changes every operational contract and authorization path.
-- **D-07:** Prefer managed services for authentication support, relational data, private storage and transactional email, while retaining a Movune-owned API as the authority. Exact providers and framework choices must be evaluated during research against the approved technical criteria, rather than copied from the prototype.
+- **D-07:** Use AWS as the managed V1 foundation: Amazon RDS for PostgreSQL in `sa-east-1` (São Paulo), Amazon Cognito for identity, Amazon S3 private storage and Amazon SES for transactional e-mail. The Movune API remains the authority for rules, authorization, persistence orchestration and auditability. Backend/frontend framework choices remain subject to the approved technical criteria. — **Reversibility:** costly — changing identity, database, storage and delivery providers after real records and sessions exist requires migration, credential rotation, data-transfer and continuity work.
 
 </decisions>
 
@@ -76,7 +76,7 @@ Define and implement the secure base for the first real Movune user: an organiza
 ## Specific Ideas
 
 - The first real user is the project owner's mother, operating a small physiotherapy and Pilates clinic. The experience should remain simple for that initial daily use while preserving safe boundaries for later invited users and units.
-- Use managed operational services to reduce maintenance overhead, without outsourcing Movune's domain or authorization decisions.
+- AWS is the approved managed foundation for the V1. Managed services reduce maintenance overhead, but do not outsource Movune's domain or authorization decisions.
 
 </specifics>
 
