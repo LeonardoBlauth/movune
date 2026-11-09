@@ -1,0 +1,93 @@
+# Phase 1: Secure foundation - Context
+
+**Gathered:** 2026-11-09
+**Status:** Ready for planning
+
+<domain>
+## Phase Boundary
+
+Define and implement the secure base for the first real Movune user: an organization-bound identity lifecycle, secure sessions and recovery, effective organization/unit/module/permission access context, and a documented, testable technical foundation. This phase establishes the platform boundary; it does not deliver clients, Agenda, clinical care, offers or finance workflows.
+
+</domain>
+
+<decisions>
+## Implementation Decisions
+
+### Initial access and account lifecycle
+- **D-01:** There is no public self-sign-up. The initial operational user receives an organization-bound email invitation, activates the account through a temporary link, and creates their own password. — **Reversibility:** costly — changing this later alters acquisition, identity, activation and security flows already relied on by real accounts.
+- **D-02:** Password recovery remains a separate, non-enumerating flow; a recovery response must not disclose whether an account exists. — **Reversibility:** costly — it establishes a security contract across the login and recovery API surface.
+
+### Initial access model
+- **D-03:** Start with three simple roles: Administradora, Profissional and Recepção. The pilot may use only the roles it needs, but the model must support all three from the beginning.
+- **D-04:** Every effective authorization decision considers organization, accessible unit, enabled module, permission and responsibility. UI visibility is only a convenience layer; the API is authoritative. — **Reversibility:** one-way — weakening or retrofitting tenant/access boundaries after storing real clinical and financial data would require risky data and authorization migrations.
+
+### Organization and unit context
+- **D-05:** The initial clinic starts with one unit, while organization and unit remain first-class data and authorization boundaries from the first stored resource. The unit selector appears only when the signed-in user can access more than one unit.
+
+### Technical foundation
+- **D-06:** Keep independent web and API applications. The API owns domain enforcement, authorization, persistence and auditability; the web app owns presentation and local interaction state. — **Reversibility:** costly — replacing this boundary later changes every operational contract and authorization path.
+- **D-07:** Prefer managed services for authentication support, relational data, private storage and transactional email, while retaining a Movune-owned API as the authority. Exact providers and framework choices must be evaluated during research against the approved technical criteria, rather than copied from the prototype.
+
+</decisions>
+
+<canonical_refs>
+## Canonical References
+
+**Downstream agents MUST read these before planning or implementing.**
+
+### Product and phase scope
+- `.planning/PROJECT.md` — V1 value, constraints, pilot boundary and approved experience criteria.
+- `.planning/REQUIREMENTS.md` — FOUND-01, AUTH-01, AUTH-02, ACCESS-01 and ACCESS-02 acceptance scope.
+- `.planning/ROADMAP.md` §Phase 1 — phase goal and success criteria.
+- `docs/product/product-overview.md` — organization, clinic/unit, enablement and permission model.
+- `docs/product/core-flows.md` — cross-flow product invariants and access boundaries.
+
+### Technical and security direction
+- `docs/architecture/technical-foundations.md` — required system boundary, tenancy, identity lifecycle, session, recovery, abuse-protection and technology-selection constraints.
+- `docs/product/interface-architecture.md` — unit context, progressive disclosure, responsive access and authorization-aware interface composition.
+
+### Quality direction and existing reference
+- `docs/design/design-principles.md` — interaction, accessibility and responsive design constraints.
+- `.planning/codebase/STACK.md` — current prototype stack and its non-production limit.
+- `.planning/codebase/ARCHITECTURE.md` — current local-state prototype architecture and target boundary.
+- `.planning/codebase/CONVENTIONS.md` — reusable rule-extraction and test conventions.
+- `.planning/codebase/CONCERNS.md` — risks that must not be carried from prototype into V1.
+
+</canonical_refs>
+
+<code_context>
+## Existing Code Insights
+
+### Reusable Assets
+- `movune-dashboard/app/*.mjs` domain helpers and adjacent `*.test.mjs` files — useful behavioral reference and test examples, but not a server-side authorization implementation.
+- `movune-dashboard/app/page.tsx` and the CSS layers — interface reference for navigation, unit context and progressive disclosure only.
+
+### Established Patterns
+- Product rules that can be tested are isolated from UI rendering and covered with deterministic tests.
+- The prototype uses Portuguese (Brazil), visible focus, semantic controls and states expressed with text as well as color.
+
+### Integration Points
+- The V1 must be a new web/API foundation rather than a persistence layer added to the prototype's local React state.
+- Authentication, access context and audit data must be present before later client, Agenda, clinical and finance slices connect to the API.
+
+</code_context>
+
+<specifics>
+## Specific Ideas
+
+- The first real user is the project owner's mother, operating a small physiotherapy and Pilates clinic. The experience should remain simple for that initial daily use while preserving safe boundaries for later invited users and units.
+- Use managed operational services to reduce maintenance overhead, without outsourcing Movune's domain or authorization decisions.
+
+</specifics>
+
+<deferred>
+## Deferred Ideas
+
+None — discussion stayed within phase scope.
+
+</deferred>
+
+---
+
+*Phase: 01-secure-foundation*
+*Context gathered: 2026-11-09*
