@@ -40,8 +40,8 @@ Every domain/foundation action is evaluated by D-04. For `identity.session.self`
 
 ## Slice sequence
 
-1. Plan 01: AWS-controlled configuration record, repository topology, package provenance checkpoint and server environment names.
-2. Plan 11: independent API toolchain, OpenAPI/client package release boundary and disposable synthetic PostgreSQL.
+1. Plan 01: AWS-controlled configuration record, package provenance checkpoint and blocking sibling-repository preflight.
+2. Plan 11: independent API toolchain, blank server environment names, OpenAPI/client package release boundary and disposable synthetic PostgreSQL.
 3. Plan 13: independent React + Vite runner, Playwright and private package-read boundary.
 4. Plan 02: verified release-pinned synthetic Web → API → database tracer.
 5. Plan 03: access migration and five-dimension pure policy.

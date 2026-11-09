@@ -25,39 +25,39 @@ Proposed paths come from `01-RESEARCH.md` architecture and validation sections; 
 
 | New/Modified File | Role | Data Flow | Closest tracked analog | Match quality |
 |---|---|---|---|---|
-| `package.json` | config | batch | — | none; new workspace scripts |
-| `pnpm-workspace.yaml` | config | batch | — | none |
-| `tsconfig.base.json` | config | transform | — | none |
-| `.github/workflows/ci.yml` | config | batch | — | none |
-| `apps/api/src/app.ts` | service | request-response | — | none; new Fastify composition root |
-| `apps/api/src/server.ts` | service | request-response | — | none |
-| `apps/api/src/plugins/config.ts` | config | request-response | — | none |
-| `apps/api/src/plugins/security.ts` | middleware | request-response | — | none |
-| `apps/api/src/plugins/auth.ts` | middleware | request-response | — | none |
-| `apps/api/src/plugins/effective-access.ts` | middleware | request-response | — | none |
-| `apps/api/src/plugins/audit.ts` | middleware | event-driven | — | none |
-| `apps/api/src/plugins/errors.ts` | middleware | request-response | — | none |
-| `apps/api/src/db/schema.ts` | model | CRUD | — | none; new Drizzle schema |
-| `apps/api/src/db/migrations/0000_secure_foundation.sql` | migration | transform | — | none |
-| `apps/api/src/modules/access/effective-access.ts` | service | request-response | — | none |
-| `apps/api/src/modules/access/policy.ts` | service | transform | — | none |
-| `apps/api/src/modules/access/routes.ts` | route | request-response | — | none |
-| `apps/api/src/modules/identity/service.ts` | service | request-response | — | none |
-| `apps/api/src/modules/identity/routes.ts` | route | request-response | — | none |
-| `apps/api/src/modules/identity/schemas.ts` | utility | transform | — | none |
-| `apps/api/src/modules/invitations/service.ts` | service | request-response | — | none; D-01 organization-bound invitation lifecycle |
-| `apps/api/src/modules/invitations/routes.ts` | route | request-response | — | none; server-authorized `foundation.invitation.manage` |
-| `packages/contracts/src/auth.ts` | model | transform | — | none; transport-only contract |
-| `packages/contracts/src/invitations.ts` | model | transform | — | none; transport-only invitation contract |
-| `packages/contracts/src/access.ts` | model | transform | — | none |
-| `packages/contracts/src/index.ts` | utility | transform | — | none |
-| `apps/api/test/app.factory.ts` | utility | request-response | — | none |
-| `apps/api/test/identity.integration.test.ts` | test | request-response | — | none |
-| `apps/api/test/invitations.integration.test.ts` | test | request-response | — | none; invite/resend and negative authorization coverage |
-| `apps/api/test/access.integration.test.ts` | test | request-response | — | none |
-| `apps/web/src/api/client.ts` | service | request-response | — | none |
-| `apps/web/src/features/access/AccessProvider.tsx` | provider | request-response | — | none |
-| `apps/web/src/features/identity/*.tsx` and `apps/web/src/features/access/UnitSelector.tsx` | component | request-response | — | none; new access surfaces |
+| `../movune-api/package.json` | config | batch | — | none; API workspace scripts |
+| `../movune-api/tsconfig.json` | config | transform | — | none |
+| `../movune-api/.github/workflows/ci.yml` | config | batch | — | none |
+| `../movune-app/package.json` | config | batch | — | none; Web workspace scripts |
+| `../movune-api/src/app.ts` | service | request-response | — | none; new Fastify composition root |
+| `../movune-api/src/server.ts` | service | request-response | — | none |
+| `../movune-api/src/plugins/config.ts` | config | request-response | — | none |
+| `../movune-api/src/plugins/security.ts` | middleware | request-response | — | none |
+| `../movune-api/src/plugins/auth.ts` | middleware | request-response | — | none |
+| `../movune-api/src/plugins/effective-access.ts` | middleware | request-response | — | none |
+| `../movune-api/src/plugins/audit.ts` | middleware | event-driven | — | none |
+| `../movune-api/src/plugins/errors.ts` | middleware | request-response | — | none |
+| `../movune-api/src/db/schema.ts` | model | CRUD | — | none; new Drizzle schema |
+| `../movune-api/src/db/migrations/0000_secure_foundation.sql` | migration | transform | — | none |
+| `../movune-api/src/modules/access/effective-access.ts` | service | request-response | — | none |
+| `../movune-api/src/modules/access/policy.ts` | service | transform | — | none |
+| `../movune-api/src/modules/access/routes.ts` | route | request-response | — | none |
+| `../movune-api/src/modules/identity/service.ts` | service | request-response | — | none |
+| `../movune-api/src/modules/identity/routes.ts` | route | request-response | — | none |
+| `../movune-api/src/modules/identity/schemas.ts` | utility | transform | — | none |
+| `../movune-api/src/modules/invitations/service.ts` | service | request-response | — | none; D-01 organization-bound invitation lifecycle |
+| `../movune-api/src/modules/invitations/routes.ts` | route | request-response | — | none; server-authorized `foundation.invitation.manage` |
+| `../movune-api/packages/api-client/src/auth.ts` | model | transform | — | none; generated transport contract |
+| `../movune-api/packages/api-client/src/invitations.ts` | model | transform | — | none; generated invitation transport contract |
+| `../movune-api/packages/api-client/src/access.ts` | model | transform | — | none |
+| `../movune-api/packages/api-client/src/index.ts` | utility | transform | — | none |
+| `../movune-api/test/app.factory.ts` | utility | request-response | — | none |
+| `../movune-api/test/identity.integration.test.ts` | test | request-response | — | none |
+| `../movune-api/test/invitations.integration.test.ts` | test | request-response | — | none; invite/resend and negative authorization coverage |
+| `../movune-api/test/access.integration.test.ts` | test | request-response | — | none |
+| `../movune-app/src/api/client.ts` | service | request-response | — | none |
+| `../movune-app/src/features/access/AccessProvider.tsx` | provider | request-response | — | none |
+| `../movune-app/src/features/identity/*.tsx` and `../movune-app/src/features/access/UnitSelector.tsx` | component | request-response | — | none; new access surfaces |
 
 ## Pattern Assignments
 
@@ -65,7 +65,7 @@ There is no safe source-code copy assignment because the V1 architecture does no
 
 ### Workspace and quality baseline
 
-**Files:** `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `.github/workflows/ci.yml`
+**Files:** `../movune-api/package.json`, `../movune-api/tsconfig.json`, `../movune-api/.github/workflows/ci.yml`, `../movune-app/package.json`, `../movune-app/.github/workflows/ci.yml`
 
 **Superseded topology:** the earlier single-workspace pattern is replaced by the approved two-repository boundary below.
 
@@ -79,7 +79,7 @@ There is no safe source-code copy assignment because the V1 architecture does no
 
 ### API composition and security plugins
 
-**Files:** `apps/api/src/app.ts`, `server.ts`, `plugins/config.ts`, `security.ts`, `errors.ts`
+**Files:** `../movune-api/src/app.ts`, `server.ts`, `plugins/config.ts`, `security.ts`, `errors.ts`
 
 **Pattern:** construct an app factory, validate configuration at startup, register exact-origin CORS/security headers/rate limits centrally, then register route modules. Keep `server.ts` to process startup/shutdown; tests import the factory rather than bind a port.
 
@@ -112,7 +112,7 @@ Resolve it server-side from the authenticated identity and validated selected co
 
 ### Identity lifecycle and session BFF
 
-**Files:** `plugins/auth.ts`, `modules/identity/schemas.ts`, `service.ts`, `routes.ts`, `contracts/auth.ts`
+**Files:** `../movune-api/src/plugins/auth.ts`, `../movune-api/src/modules/identity/schemas.ts`, `service.ts`, `routes.ts`, `../movune-api/packages/api-client/src/auth.ts`
 
 **Pattern:** routes validate request DTOs, delegate to an identity service, and turn a managed identity subject into Movune-owned pending membership/access state. The managed identity client is server-only. The Web posts credentials only to Movune API; short-lived access token lives only in browser memory, while a longer-lived refresh credential is Secure, HttpOnly and path-limited. Refresh rotates its own session; logout/recovery revokes authorized session(s).
 
@@ -122,7 +122,7 @@ Resolve it server-side from the authenticated identity and validated selected co
 
 ### Effective-access transport and protected proof route
 
-**Files:** `plugins/effective-access.ts`, `modules/access/routes.ts`, `contracts/access.ts`
+**Files:** `../movune-api/src/plugins/effective-access.ts`, `../movune-api/src/modules/access/routes.ts`, `../movune-api/packages/api-client/src/access.ts`
 
 **Pattern:** authenticate first, resolve `EffectiveAccess`, place it in request context, and apply permission/responsibility predicate at the use-case boundary. `GET /me/access` returns only the effective context used for navigation/unit selection, not domain records. Include a protected non-domain route to demonstrate allow and deny behavior before later domain modules exist.
 
@@ -130,7 +130,7 @@ Resolve it server-side from the authenticated identity and validated selected co
 
 ### Audit events
 
-**File:** `plugins/audit.ts` (with schema/migration support)
+**File:** `../movune-api/src/plugins/audit.ts` (with schema/migration support)
 
 **Pattern:** append an audit event for invite, activation, recovery/reset, login, logout, revocation and denied access. Capture actor, outcome, correlation identifier and resolved access context; redact all credentials/tokens/sensitive payloads. Do not make audit a best-effort client event.
 
@@ -151,7 +151,7 @@ Never seed patient, clinical or financial records in Phase 1 tests.
 
 ### Web access surfaces and contextual shell
 
-**Files:** `apps/web/src/api/client.ts`, `features/access/AccessProvider.tsx`, `features/identity/*.tsx`, `features/access/UnitSelector.tsx`
+**Files:** `../movune-app/src/api/client.ts`, `features/access/AccessProvider.tsx`, `features/identity/*.tsx`, `features/access/UnitSelector.tsx`
 
 **Pattern:** Web owns forms, focus, loading/error state and memory-only access token; its API client calls the Movune API and receives the bootstrap context. Rendering adapts solely to returned `EffectiveAccess`. Show the unit selector only if the user has access to more than one unit. Navigation excludes unenabled or unauthorized modules rather than rendering them as disabled operational destinations. Do not add a “Core” nav item.
 
