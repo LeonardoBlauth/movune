@@ -67,7 +67,11 @@ There is no safe source-code copy assignment because the V1 architecture does no
 
 **Files:** `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `.github/workflows/ci.yml`
 
-**Pattern:** one TypeScript workspace with independent `apps/web`, `apps/api` and a transport-only `packages/contracts`. Do not install V1 dependencies inside the prototype dashboard and do not import the prototype into the workspace.
+**Superseded topology:** the earlier single-workspace pattern is replaced by the approved two-repository boundary below.
+
+### Independent repository and contract pattern
+
+**Pattern:** three sibling repositories: `movune` remains documentation/prototype, `movune-api` is the independent Fastify/API workspace, and `movune-app` is the independent React/Vite workspace. `movune-api/openapi/openapi.yaml` is canonical. It deterministically generates and publishes private `@movune/api-client`; `movune-app` pins a released semver version through GitHub Packages. Do not install V1 dependencies inside the prototype dashboard, import the prototype, copy transport DTOs, use file/Git dependencies, or let the Web publish a client package.
 
 **Scripts to establish:** `test:api`, `test:web`, `lint`, `typecheck`, `build`, migration check and dependency/secret scanning. CI must run the corresponding deterministic controls; no CI result should be claimed until observed.
 

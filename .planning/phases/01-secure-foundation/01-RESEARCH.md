@@ -273,5 +273,9 @@ As questões abaixo não bloqueiam o planejamento nem autorizam provisionamento.
 
 **Confidence breakdown:** stack/decisão HIGH; controles AWS MEDIUM (documentação oficial); detalhes de SDK/topologia LOW até G-01.
 
-**Plan count:** 13 plans — Plan 11 establishes the workspace/API harness; Plan 13 establishes the complete Web runner before the tracer; Plan 12 remains the Cognito adapter-contract plan.
+**Plan count:** 13 plans — Plan 11 establishes the independent API harness plus canonical OpenAPI/private client publication path; Plan 13 establishes the separate Web runner and private package-read path before the tracer; Plan 12 remains the Cognito adapter-contract plan.
+
+## Approved repository topology addendum
+
+This planning revision supersedes every earlier single-workspace interpretation in this research file. The current `movune` repository remains documentation and prototype only. `movune-api` owns Fastify, migrations, server-only AWS adapters, canonical OpenAPI and publication of private `@movune/api-client` through GitHub Packages. `movune-app` owns React + Vite and may consume only an exact published client version. A local development layout uses the three repositories as siblings; verification commands are repository-scoped. Neither application imports `movune-dashboard`, shares a filesystem package with the other, copies transport DTOs, or falls back to an unpublished file dependency.
 **Valid until:** revalidar documentação AWS e versões exatas antes de provisionar.

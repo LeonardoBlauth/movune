@@ -25,7 +25,7 @@ Define and implement the secure base for the first real Movune user: an organiza
 - **D-05:** The initial clinic starts with one unit, while organization and unit remain first-class data and authorization boundaries from the first stored resource. The unit selector appears only when the signed-in user can access more than one unit.
 
 ### Technical foundation
-- **D-06:** Keep independent web and API applications. The API owns domain enforcement, authorization, persistence and auditability; the web app owns presentation and local interaction state. — **Reversibility:** costly — replacing this boundary later changes every operational contract and authorization path.
+- **D-06:** Keep three independent concerns in two implementation repositories: this `movune` repository remains documentation and prototype only; `movune-api` owns the Fastify TypeScript API, PostgreSQL migrations, server-only AWS adapters, authorization, auditability, canonical versioned OpenAPI source and private `@movune/api-client` publication through GitHub Packages; `movune-app` owns the React + Vite Web application and consumes an explicitly pinned generated client version. The API owns domain enforcement, authorization, persistence and auditability; the Web app owns presentation and local interaction state. — **Reversibility:** costly — replacing repository or contract ownership later changes every operational contract, release path and authorization boundary.
 - **D-07:** Use AWS as the managed V1 foundation: Amazon RDS for PostgreSQL in `sa-east-1` (São Paulo), Amazon Cognito for identity, Amazon S3 private storage and Amazon SES for transactional e-mail. The Movune API remains the authority for rules, authorization, persistence orchestration and auditability. Backend/frontend framework choices remain subject to the approved technical criteria. — **Reversibility:** costly — changing identity, database, storage and delivery providers after real records and sessions exist requires migration, credential rotation, data-transfer and continuity work.
 
 </decisions>
@@ -67,7 +67,8 @@ Define and implement the secure base for the first real Movune user: an organiza
 - The prototype uses Portuguese (Brazil), visible focus, semantic controls and states expressed with text as well as color.
 
 ### Integration Points
-- The V1 must be a new web/API foundation rather than a persistence layer added to the prototype's local React state.
+- The V1 must be a new web/API foundation in the separate `movune-app` and `movune-api` repositories rather than a persistence layer added to the prototype's local React state.
+- The canonical transport schema and generated client are released from `movune-api`; `movune-app` must not manually duplicate API DTOs or point to unpublished local source.
 - Authentication, access context and audit data must be present before later client, Agenda, clinical and finance slices connect to the API.
 
 </code_context>
@@ -77,6 +78,7 @@ Define and implement the secure base for the first real Movune user: an organiza
 
 - The first real user is the project owner's mother, operating a small physiotherapy and Pilates clinic. The experience should remain simple for that initial daily use while preserving safe boundaries for later invited users and units.
 - AWS is the approved managed foundation for the V1. Managed services reduce maintenance overhead, but do not outsource Movune's domain or authorization decisions.
+- The two implementation repositories are intentionally empty at planning time. Phase 1 must first establish their independent local/CI execution paths and the explicit client-package compatibility contract; it must not modify this prototype repository into a production workspace.
 
 </specifics>
 
