@@ -5,9 +5,9 @@
 
 ## First proven path
 
-`movune-app/src/main.tsx → App.tsx → pinned @movune/api-client → movune-api/src/app.ts → foundation-probe → disposable synthetic PostgreSQL`
+`movune-app/src/main.tsx → App.tsx → pinned @leonardoblauth/movune-api-client → movune-api/src/app.ts → foundation-probe → disposable synthetic PostgreSQL`
 
-Plan 11 establishes the independent `movune-api` toolchain, canonical OpenAPI source, generated private client release path and disposable local PostgreSQL harness. Plan 13 establishes the separate `movune-app` React + Vite runner and least-privilege private-package consumption. Plan 02 is the first vertical, testable tracer after both executable chains: it releases an exact `@movune/api-client` version and pins it in the Web app. It does not use the dashboard prototype, a real AWS resource, identity data, or a service secret.
+Plan 11 establishes the independent `movune-api` toolchain, canonical OpenAPI source, generated private client release path and disposable local PostgreSQL harness. Plan 13 establishes the separate `movune-app` React + Vite runner and least-privilege private-package consumption. Plan 02 is the first vertical, testable tracer after both executable chains: it releases an exact `@leonardoblauth/movune-api-client` version and pins it in the Web app. It does not use the dashboard prototype, a real AWS resource, identity data, or a service secret.
 
 ## Decision and readiness ledger
 

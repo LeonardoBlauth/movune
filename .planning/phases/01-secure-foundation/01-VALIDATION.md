@@ -14,7 +14,7 @@ The prototype is never imported or built by a V1 check. Synthetic local data onl
 | Gate | Requirement | Command / evidence | Must prove |
 | --- | --- | --- | --- |
 | G-01 | FOUND-01 | ADR checkpoint in Plan 01 | D-01–D-07, repository ownership, AWS/Cognito controls and package provenance are approved before installs or provisioning. |
-| API toolchain | FOUND-01 | pnpm --dir ../movune-api run api-client:check; test toolchain; typecheck; build | Canonical OpenAPI generates checked @movune/api-client; local PostgreSQL is disposable and synthetic. |
+| API toolchain | FOUND-01 | pnpm --dir ../movune-api run api-client:check; test toolchain; typecheck; build | Canonical OpenAPI generates checked @leonardoblauth/movune-api-client; local PostgreSQL is disposable and synthetic. |
 | Client release | FOUND-01 | Plan 11/02 human checkpoint plus GitHub Packages release record | Only movune-api publishes an exact private client version; movune-app has package-read only. |
 | Web toolchain | FOUND-01 | pnpm --dir ../movune-app test -- toolchain; typecheck; build | App is independently runnable and has no server/AWS dependency. |
 | Cross-repo tracer | FOUND-01 | API generation/API foundation test plus app foundation browser test | Pinned generated client invokes API-owned synthetic status probe; browser holds no provider/database access. |
@@ -27,7 +27,7 @@ The prototype is never imported or built by a V1 check. Synthetic local data onl
 ## Cross-repository release rule
 
 1. API change updates canonical OpenAPI and passes generation/API tests.
-2. movune-api publishes an immutable semver version of @movune/api-client through its trusted workflow.
+2. movune-api publishes an immutable semver version of @leonardoblauth/movune-api-client through its trusted workflow.
 3. movune-app pins exactly that version, refreshes its lockfile through GitHub Packages and runs its own checks.
 4. A package mismatch or inaccessible package fails closed; neither repository falls back to file links, copied DTOs or unpublished source.
 
