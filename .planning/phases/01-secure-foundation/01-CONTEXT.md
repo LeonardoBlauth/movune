@@ -34,6 +34,9 @@ Define and implement the secure base for the first real Movune user: an organiza
 - The bootstrap contract is published only as immutable `@leonardoblauth/movune-api-client@0.1.0`. After identity/access work is reviewed and merged to `dev`, the canonical contract is regenerated, versioned and published separately as immutable `0.2.0`; the Web must pin `0.2.0` before it calls any identity or effective-access operation. No browser fallback may copy DTOs or consume unpublished API source.
 - Before either first lockfile is resolved, G-01 records and the execution receipt verifies the supported Node.js, Corepack, pnpm, Docker engine and Testcontainers package baselines plus matching CI setup. Exact values come from provenance review, never an unreviewed planner default.
 - The completed API identity branch and Web branch are both integrated only to `dev` through separate owner-approved PR merges. A future `dev` to `master` production PR remains outside Phase 1.
+- G-01 records the immutable `master` baseline SHA before runtime work. Each API/Web PR, integration and client-release gate compares its fetched `origin/master` to that exact recorded SHA; ancestry checks do not replace this comparison. The `api-client-v0.1.0` and `api-client-v0.2.0` tags must resolve exactly to the reviewed `dev` SHA recorded for their respective merges.
+- API telemetry and `movune-api/.github/workflows/ci.yml` are completed on `feature/secure-foundation-api-identity` before its PR to `dev`. Web CI remains only on `feature/secure-foundation-app`. The unpushed Web branch rebases locally after bootstrap integration and again after identity integration, before its own review.
+- The G-01 ADR contains one machine-readable `toolchain_contract` with exact Node, Corepack, pnpm, Docker engine, Testcontainers, CI Node and CI pnpm values. Plan 27 compares actual local tools and CI parity to it before dependency resolution.
 
 </decisions>
 
