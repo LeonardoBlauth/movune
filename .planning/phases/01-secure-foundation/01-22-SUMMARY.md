@@ -1,0 +1,40 @@
+# Plan 01-22 summary — Web consumption of immutable API client
+
+**Completed:** 2026-11-10  
+**Web branch:** `feature/secure-foundation-app`  
+**Web feature head:** `dbebec3`
+
+## Branch receipt
+
+- Web `origin/master` remains the recorded G-01 baseline:
+  `9e3dc03aff8195a62c04ca80feb55b81adf36d61`.
+- Web `origin/dev` is
+  `9e3dc03aff8195a62c04ca80feb55b81adf36d61`.
+- The feature branch remains based on that Web `origin/dev`; no rebase was
+  needed because the Web development branch had not advanced.
+- The API reviewed `dev` commit is consumed through its immutable package
+  release, not as a Git base across repositories.
+
+## Implemented consumer boundary
+
+- The app pins `@leonardoblauth/movune-api-client` to exact version `0.1.0`.
+- `src/api/foundation-client.ts` calls the released typed client for
+  `GET /foundation/status`; no DTO is copied into the Web repository.
+- The accessible foundation control reports typed readiness or a recoverable
+  unavailable state.
+- Browser regression now covers the API-ready result, the unavailable result,
+  and keyboard activation. CI runs the complete browser suite with only
+  `packages: read` access.
+
+## Verification
+
+- `pnpm --dir ../movune-app test` passed: 3 browser tests.
+- `pnpm --dir ../movune-app install --frozen-lockfile` passed.
+- `pnpm --dir ../movune-app run typecheck` passed.
+- `pnpm --dir ../movune-app run build` passed.
+- `git diff --check` passed before the local feature commit.
+
+**Verification status: passed**
+
+No branch was pushed, no pull request was opened, no release was published and
+no `master` branch changed.
