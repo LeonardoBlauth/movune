@@ -17,6 +17,7 @@
 - **D-06:** The two implementation repositories remain independent. `movune-api` owns a NestJS/TypeScript modular monolith on the Fastify adapter, Drizzle migrations, server-only AWS adapters, authorization, auditability, contract-first OpenAPI and private generated-client publication. `movune-app` owns strict-TypeScript React/Vite and consumes only a pinned generated client. — **Reversibility:** costly — replacing these boundaries later changes every operational contract and release path.
 - **D-07:** AWS remains the managed V1 foundation: RDS PostgreSQL in `sa-east-1`, Cognito, private S3 and SES. API deployment targets ECS/Fargate, source lives under `movune-api/infra` in AWS CDK/TypeScript, and OpenTelemetry/CloudWatch provide technical telemetry distinct from auditability. — **Reversibility:** costly — changing providers after real records and sessions exist requires migration, credential rotation, data transfer and continuity work.
 - **D-08:** The Web uses Tailwind, Radix primitives and Movune-owned design tokens. The API writes a transactional outbox with its local domain change; SQS is introduced only for a concrete asynchronous consumer. — **Reversibility:** costly — replacing styling, module or durable-event boundaries after user-facing flows depend on them creates broad migration risk.
+- **D-09:** `master` is production/default; work begins from `dev` on named feature/fix/update branches and enters `master` only through a validated pull request from `dev`. Local canonical OpenAPI 3.1 is the sole contract source; `openapi-typescript` generates committed types and `openapi-fetch` supplies the typed client factory. — **Reversibility:** costly — release and client compatibility depend on this explicit path.
 
 ### the agent's Discretion
 
@@ -122,6 +123,7 @@ Todos os itens abaixo permanecem `[ASSUMED]` até o checkpoint humano do Plano 0
 | `@testcontainers/postgresql` / API dev | npmjs.com + node.testcontainers.org | Disposable local PostgreSQL 16 test harness | `[ASSUMED]` |
 | `react`, `react-dom`, `vite`, `@vitejs/plugin-react` / Web | npmjs.com + react.dev/vite.dev | Separate presentation application | `[ASSUMED]` |
 | `vitest`, `@playwright/test`, `typescript`, `eslint`, relevant `@types/*` / workspace dev | npmjs.com + project repository | Deterministic API/Web test, type and lint tools | `[ASSUMED]` |
+| `openapi-typescript`, `openapi-fetch` / API client package | npmjs.com + openapi-ts official repository | Generate committed contract types and expose a typed fetch-client factory | `[ASSUMED]` |
 
 The prior registry-metadata lookup returned `SUS` because metadata was unavailable, not because of evidence of malice. The Plan 01 blocking provenance review replaces every status with an approved exact pin or rejects it before installation. [VERIFIED: package-legitimacy seam, 2026-11-09]
 

@@ -14,11 +14,11 @@ The prototype is never imported or built by a V1 check. Synthetic local data onl
 | Gate | Requirement | Command / evidence | Must prove |
 | --- | --- | --- | --- |
 | G-01 | FOUND-01 | ADR checkpoint in Plan 01 | D-01–D-08, repository ownership, NestJS/Fastify, Drizzle, Web design boundary, AWS/Cognito controls and package provenance are approved before installs or provisioning. |
-| API toolchain | FOUND-01 | pnpm --dir ../movune-api run api-client:check; test toolchain; typecheck; build | Canonical contract-first OpenAPI generates checked @leonardoblauth/movune-api-client; Nest tests use the Fastify adapter and local PostgreSQL is disposable and synthetic. |
-| Client release | FOUND-01 | Plan 11/02 human checkpoint plus GitHub Packages release record | Only movune-api publishes an exact private client version; movune-app has package-read only. |
+| API toolchain | FOUND-01 | pnpm --dir ../movune-api run api-client:check; test toolchain; typecheck; build | Canonical local OpenAPI 3.1 generates checked types with openapi-typescript and the exported openapi-fetch factory; Nest tests use the Fastify adapter and local PostgreSQL is disposable and synthetic. |
+| Client release | FOUND-01 | Plan 21 human checkpoint plus GitHub Packages release record | Only movune-api publishes an exact private client version; movune-app has package-read only. |
 | Web toolchain | FOUND-01 | pnpm --dir ../movune-app test -- toolchain; typecheck; build | App is independently runnable, uses the approved Tailwind/Radix token boundary and has no server/AWS dependency. |
 | Infrastructure source | FOUND-01 | pnpm --dir ../movune-api run infra:synth | CDK source targets ECS/Fargate and can synthesize without provisioning or cloud credentials. |
-| Cross-repo tracer | FOUND-01 | API generation/API foundation test plus app foundation browser test | Pinned generated client invokes API-owned synthetic status probe; browser holds no provider/database access. |
+| Cross-repo tracer | FOUND-01 | Plan 02 API tracer plus Plan 22 app browser test | Pinned generated client invokes API-owned synthetic status probe; browser holds no provider/database access. |
 | Access policy | ACCESS-01 | API access-policy test and synthetic migration | Five independent access dimensions and organization/unit persistence backstop. |
 | Identity lifecycle | AUTH-01, AUTH-02 | API bootstrap, invitation, identity and session test suites | Organization-bound invite/activation, recovery nonenumeration, session rotation/revocation and redaction. |
 | Effective access + app shell | ACCESS-01, ACCESS-02 | API access suite plus app access suite | API resolves access; Web only presents it. |
@@ -27,7 +27,7 @@ The prototype is never imported or built by a V1 check. Synthetic local data onl
 
 ## Cross-repository release rule
 
-1. API change updates canonical OpenAPI and passes generation/API tests.
+1. API change updates canonical local OpenAPI and passes deterministic openapi-typescript generation/API tests.
 2. movune-api publishes an immutable semver version of @leonardoblauth/movune-api-client through its trusted workflow.
 3. movune-app pins exactly that version, refreshes its lockfile through GitHub Packages and runs its own checks.
 4. A package mismatch or inaccessible package fails closed; neither repository falls back to file links, copied DTOs or unpublished source.
