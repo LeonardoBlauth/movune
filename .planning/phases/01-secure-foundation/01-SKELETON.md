@@ -7,7 +7,7 @@
 
 `movune-app/src/main.tsx → App.tsx → pinned @leonardoblauth/movune-api-client → NestJS module on Fastify → foundation-probe → Drizzle migration → disposable synthetic PostgreSQL`
 
-Plans 11 and 13 establish independent API and Web manifests plus reviewed first lockfiles on feature branches rooted at `dev`. Plans 14–20 add the API contract/generation, Nest/Fastify, Drizzle/PostgreSQL, CDK/release, React/Tailwind/Radix and read-only registry seams in small slices. Plan 02 proves the API tracer; Plan 21 is the owner-approved package release; Plan 22 pins it in the Web tracer. No slice uses the dashboard prototype, a real AWS resource, identity data or a service secret.
+Plans 11 and 13 establish independent API and Web manifests plus reviewed first lockfiles on feature branches rooted at `dev`. Plans 14–20 add the API contract/generation, Nest/Fastify, Drizzle/PostgreSQL, CDK/release, React/Tailwind/Radix and read-only registry seams in small slices. Plan 02 proves the API tracer; Plan 23 requires review before identity/access expansion; Plan 21 is the owner-approved package release; Plan 22 pins it in the Web tracer; Plan 24 requires owner approval before pushing feature branches and opening PRs to `dev`. No slice uses the dashboard prototype, a real AWS resource, identity data or a service secret.
 
 ## Decision and readiness ledger
 
@@ -48,15 +48,17 @@ Every domain/foundation action is evaluated by D-04. For `identity.session.self`
 4. Plan 02: tested API synthetic database tracer.
 5. Plan 21: explicit owner approval and immutable client release.
 6. Plan 22: exact released-client Web tracer.
-7. Plan 03: access migration and five-dimension pure policy.
-8. Plan 12: concrete server-only Cognito adapter, fakeable G-01 configuration contract and composition-root injection.
-9. Plan 04: first bootstrap plus authorized organization invitation/resend lifecycle, delivery outbox and recoverable synthetic dispatch proof.
-10. Plan 05: bound activation and non-enumerating recovery.
-11. Plan 06: sessions, rotation, revocation and observable login rate limit.
-12. Plan 07: API effective-access bootstrap and denials.
-13. Plan 08: public identity routes.
-14. Plan 09: authenticated shell, unit context and personal sessions UI.
-15. Plan 10: browser security regression and CI.
+7. Plan 23: explicit API tracer integration review before identity/access expansion.
+8. Plan 03: access migration and five-dimension pure policy.
+9. Plan 12: concrete server-only Cognito adapter, fakeable G-01 configuration contract and composition-root injection.
+10. Plan 04: first bootstrap plus authorized organization invitation/resend lifecycle, delivery outbox and recoverable synthetic dispatch proof.
+11. Plan 05: bound activation and non-enumerating recovery.
+12. Plan 06: sessions, rotation, revocation and observable login rate limit.
+13. Plan 07: API effective-access bootstrap and denials.
+14. Plan 08: public identity routes.
+15. Plan 09: authenticated shell, unit context and personal sessions UI.
+16. Plan 10: browser security regression and CI.
+17. Plan 24: owner-approved feature-branch push and PRs to `dev`, never to `master`.
 
 ## Deferred boundary
 
