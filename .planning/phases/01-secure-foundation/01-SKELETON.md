@@ -48,15 +48,15 @@ Every domain/foundation action is evaluated by D-04. For `identity.session.self`
 4. Plan 02: tested API synthetic database tracer.
 5. Plan 21: explicit owner approval and immutable client release.
 6. Plan 22: exact released-client Web tracer.
-5. Plan 03: access migration and five-dimension pure policy.
-6. Plan 12: concrete server-only Cognito adapter, fakeable G-01 configuration contract and composition-root injection.
-7. Plan 04: first bootstrap plus authorized organization invitation/resend lifecycle, delivery outbox and recoverable synthetic dispatch proof.
-8. Plan 05: bound activation and non-enumerating recovery.
-9. Plan 06: sessions, rotation, revocation and observable login rate limit.
-10. Plan 07: API effective-access bootstrap and denials.
-11. Plan 08: public identity routes.
-12. Plan 09: authenticated shell, unit context and personal sessions UI.
-13. Plan 10: browser security regression and CI.
+7. Plan 03: access migration and five-dimension pure policy.
+8. Plan 12: concrete server-only Cognito adapter, fakeable G-01 configuration contract and composition-root injection.
+9. Plan 04: first bootstrap plus authorized organization invitation/resend lifecycle, delivery outbox and recoverable synthetic dispatch proof.
+10. Plan 05: bound activation and non-enumerating recovery.
+11. Plan 06: sessions, rotation, revocation and observable login rate limit.
+12. Plan 07: API effective-access bootstrap and denials.
+13. Plan 08: public identity routes.
+14. Plan 09: authenticated shell, unit context and personal sessions UI.
+15. Plan 10: browser security regression and CI.
 
 ## Deferred boundary
 

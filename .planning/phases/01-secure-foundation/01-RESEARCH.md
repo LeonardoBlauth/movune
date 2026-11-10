@@ -21,7 +21,7 @@
 
 ### the agent's Discretion
 
-Exact package versions, CDK construct details, telemetry exporter configuration and the first asynchronous consumer remain controlled by the required provenance and deployment checkpoints. They do not reopen D-01–D-08.
+Exact package versions, CDK construct details, telemetry exporter configuration and the first asynchronous consumer remain controlled by the required provenance and deployment checkpoints. They do not reopen D-01–D-09.
 
 ### Deferred Ideas (OUT OF SCOPE)
 
@@ -278,7 +278,7 @@ As questões abaixo não bloqueiam o planejamento nem autorizam provisionamento.
 
 **Confidence breakdown:** stack/decisão HIGH; controles AWS MEDIUM (documentação oficial); detalhes de SDK/topologia LOW até G-01.
 
-**Plan count:** 13 plans — Plan 11 establishes the independent API harness plus canonical OpenAPI/private client publication path; Plan 13 establishes the separate Web runner and private package-read path before the tracer; Plan 12 remains the Cognito adapter-contract plan.
+**Plan count:** 22 plans — Plans 11 and 13 establish the independent API and Web manifests plus their reviewed initial lockfiles. Plans 14–20 split contract generation, Nest/Fastify, Drizzle/PostgreSQL, CDK/release, React/Tailwind/Radix and CI seams into independently testable slices. Plan 02 proves the API tracer; Plan 21 gates immutable client release; Plan 22 proves the pinned Web tracer; Plan 12 remains the Cognito adapter-contract plan.
 
 ## Approved repository topology addendum
 

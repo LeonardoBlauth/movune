@@ -13,7 +13,7 @@ The prototype is never imported or built by a V1 check. Synthetic local data onl
 
 | Gate | Requirement | Command / evidence | Must prove |
 | --- | --- | --- | --- |
-| G-01 | FOUND-01 | ADR checkpoint in Plan 01 | D-01–D-08, repository ownership, NestJS/Fastify, Drizzle, Web design boundary, AWS/Cognito controls and package provenance are approved before installs or provisioning. |
+| G-01 | FOUND-01 | ADR checkpoint in Plan 01 | D-01–D-09, repository ownership, dev-derived feature-branch policy, NestJS/Fastify, Drizzle, Web design boundary, AWS/Cognito controls and package provenance are approved before installs or provisioning. |
 | API toolchain | FOUND-01 | pnpm --dir ../movune-api run api-client:check; test toolchain; typecheck; build | Canonical local OpenAPI 3.1 generates checked types with openapi-typescript and the exported openapi-fetch factory; Nest tests use the Fastify adapter and local PostgreSQL is disposable and synthetic. |
 | Client release | FOUND-01 | Plan 21 human checkpoint plus GitHub Packages release record | Only movune-api publishes an exact private client version; movune-app has package-read only. |
 | Web toolchain | FOUND-01 | pnpm --dir ../movune-app test -- toolchain; typecheck; build | App is independently runnable, uses the approved Tailwind/Radix token boundary and has no server/AWS dependency. |
