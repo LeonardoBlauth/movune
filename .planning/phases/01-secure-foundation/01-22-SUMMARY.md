@@ -48,5 +48,17 @@ no `master` branch changed.
 - Observed Web `origin/master` before publication:
   `9e3dc03aff8195a62c04ca80feb55b81adf36d61`.
 
-The pull request is open for review. No merge, tag, package publication,
+At creation, the pull request was open for review. No tag, package publication,
 infrastructure operation, or `master` mutation occurred.
+
+## Integration receipt
+
+- PR #1 was merged by squash into `dev`.
+- Integration commit: `5fa67a98d7df816bffc1a4b74834e571ec894b97`.
+- Observed Web `origin/dev` after the merge:
+  `5fa67a98d7df816bffc1a4b74834e571ec894b97`.
+- Observed Web `origin/master` after the merge:
+  `9e3dc03aff8195a62c04ca80feb55b81adf36d61`.
+
+The GitHub PR state is `MERGED`, its base is `dev`, and the integration commit
+is an ancestor of `origin/dev`. It is not an ancestor of `origin/master`.
