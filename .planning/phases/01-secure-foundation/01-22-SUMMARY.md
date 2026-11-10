@@ -38,3 +38,15 @@
 
 No branch was pushed, no pull request was opened, no release was published and
 no `master` branch changed.
+
+## Owner-approved review receipt
+
+- Pull request: https://github.com/LeonardoBlauth/movune-app/pull/1
+- Base branch: `dev`
+- Head branch: `feature/secure-foundation-app`
+- Published head SHA: `dbebec3b6840f2d9d19a4be6af0fd616d6433b80`
+- Observed Web `origin/master` before publication:
+  `9e3dc03aff8195a62c04ca80feb55b81adf36d61`.
+
+The pull request is open for review. No merge, tag, package publication,
+infrastructure operation, or `master` mutation occurred.
