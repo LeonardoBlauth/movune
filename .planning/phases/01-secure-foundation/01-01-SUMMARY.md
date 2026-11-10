@@ -29,3 +29,5 @@
 ## Deferred local prerequisite
 
 Docker Desktop must be running before Testcontainers-backed PostgreSQL checks.
+
+API master baseline SHA: 87585f6b00143fe14a47d6ddb9c505badfbf0ed5
