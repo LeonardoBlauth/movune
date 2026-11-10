@@ -217,7 +217,7 @@ As questões abaixo não bloqueiam o planejamento nem autorizam provisionamento.
 
 | Dependency | Available | Fallback |
 |---|---|---|
-| Node.js/pnpm/Docker | ✓ local | — |
+| Node.js/Corepack/pnpm/Docker/Testcontainers | Controlled by Plan 27 before first lockfile | G-01 approved values and observed CI parity; no local value is assumed by the plan. |
 | AWS account and scoped credentials | ✗ | doubles sintéticos até G-01 |
 | AWS CLI | not verified | console/IaC definido em G-01 |
 
@@ -232,6 +232,12 @@ As questões abaixo não bloqueiam o planejamento nem autorizam provisionamento.
 | ACCESS-02 | Web/browser | `pnpm test:web -- access` |
 
 **AWS configuration checks:** antes de provisionar, G-01 registra `AllowAdminCreateUserOnly`, `PreventUserExistenceErrors`, operações administrativas server-side e `AdminCreateUser` com `MessageAction: SUPPRESS`; o Plano 12 verifica esses valores com adapter/fake. O mesmo plano fixa a porta `InvitationDelivery` e inbox sintético: prova/link é Movune-owned, vinculado a membership pendente, e recibos/auditoria são redigidos. Testar IaC/console após existir ambiente para criação administrativa, suppressão de existência, rotação/revogação, S3 Block Public Access e identidade SES; executar e registrar restore real somente após RDS existir. [CITED: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.html]
+
+## Release and toolchain sequencing clarification
+
+The bootstrap tracer client is a deliberately narrow immutable `0.1.0` package. Identity/access endpoints added after the bootstrap merge require a second generated-client release from the reviewed identity branch once it is integrated to `dev`; the Web must pin that later immutable version before compiling or exercising those endpoints. This avoids hand-written DTO or transport bypasses.
+
+The first dependency resolution is reproducible only when G-01 records exact Node.js, Corepack, pnpm, Docker engine and Testcontainers package values with CI parity, then a preflight observes them before lockfile creation. No current local tool version is a planning assumption.
 
 ## Security Domain
 
