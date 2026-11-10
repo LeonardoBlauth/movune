@@ -5,16 +5,18 @@
 
 ## First proven path
 
-`movune-app/src/main.tsx → App.tsx → pinned @leonardoblauth/movune-api-client → movune-api/src/app.ts → foundation-probe → disposable synthetic PostgreSQL`
+`movune-app/src/main.tsx → App.tsx → pinned @leonardoblauth/movune-api-client → NestJS module on Fastify → foundation-probe → Drizzle migration → disposable synthetic PostgreSQL`
 
-Plan 11 establishes the independent `movune-api` toolchain, canonical OpenAPI source, generated private client release path and disposable local PostgreSQL harness. Plan 13 establishes the separate `movune-app` React + Vite runner and least-privilege private-package consumption. Plan 02 is the first vertical, testable tracer after both executable chains: it releases an exact `@leonardoblauth/movune-api-client` version and pins it in the Web app. It does not use the dashboard prototype, a real AWS resource, identity data, or a service secret.
+Plan 11 establishes the independent `movune-api` NestJS/Fastify toolchain, canonical contract-first OpenAPI source, Drizzle migration boundary, generated private client release path and disposable local PostgreSQL harness. Plan 13 establishes the separate `movune-app` React + Vite strict-TypeScript runner, Tailwind/Radix token boundary and least-privilege private-package consumption. Plan 02 is the first vertical, testable tracer after both executable chains: it releases an exact `@leonardoblauth/movune-api-client` version and pins it in the Web app. It does not use the dashboard prototype, a real AWS resource, identity data, or a service secret.
 
 ## Decision and readiness ledger
 
 | Item | State | Evidence needed before implementation step |
 |---|---|---|
 | D-07 provider and primary region | Resolved: AWS / `sa-east-1` | ADR-0001 records RDS PostgreSQL, Cognito, private S3, SES and API authority; it must not reopen selection. |
-| Web/API framework | Resolved: React + Vite Web / Fastify TypeScript API | G-01 records its technical-criteria rationale before any package installation. |
+| Web/API framework | Resolved: React + Vite strict TypeScript Web / NestJS strict TypeScript API on Fastify | G-01 records its technical-criteria rationale before any package installation. |
+| Persistence, contract and design system | Resolved: Drizzle migrations, contract-first OpenAPI, Tailwind + Radix + Movune tokens | Plan 11 owns schema/contract evidence; Plan 13 owns the browser design boundary. |
+| Deployment and technical telemetry | Resolved target: CDK TypeScript, ECS/Fargate, OpenTelemetry/CloudWatch | Source and local synth/telemetry seams may be tested, but there is no deployment in Phase 1. |
 | AWS account/IAM/network/encryption/backup/retention/SES | Controlled configuration | Owner and prerequisites in ADR-0001 before provisioning; no resources created by this phase plan. |
 | Access/refresh session duration | Resolved for Phase 1 | Plan 06 proves 15-minute access, refresh of at most 30 days, rotation and revocation with synthetic fixtures. |
 | Cookie, exact CORS and CSRF | Controlled configuration | ADR-0001 values before session routes. |
@@ -41,8 +43,8 @@ Every domain/foundation action is evaluated by D-04. For `identity.session.self`
 ## Slice sequence
 
 1. Plan 01: AWS-controlled configuration record, package provenance checkpoint and blocking sibling-repository preflight.
-2. Plan 11: independent API toolchain, blank server environment names, OpenAPI/client package release boundary and disposable synthetic PostgreSQL.
-3. Plan 13: independent React + Vite runner, Playwright and private package-read boundary.
+2. Plan 11: independent NestJS/Fastify API toolchain, Drizzle/OpenAPI/client boundary and disposable synthetic PostgreSQL.
+3. Plan 13: independent React + Vite strict-TypeScript runner, Tailwind/Radix/token boundary, Playwright and private package-read boundary.
 4. Plan 02: verified release-pinned synthetic Web → API → database tracer.
 5. Plan 03: access migration and five-dimension pure policy.
 6. Plan 12: concrete server-only Cognito adapter, fakeable G-01 configuration contract and composition-root injection.

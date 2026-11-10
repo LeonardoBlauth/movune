@@ -6,17 +6,18 @@
 
     parent/
       movune/       # this documentation and prototype repository
-      movune-api/   # Fastify API, migrations, OpenAPI, published client
-      movune-app/   # React + Vite application
+      movune-api/   # NestJS-on-Fastify API, Drizzle migrations, OpenAPI, published client and CDK source
+      movune-app/   # React + Vite strict-TypeScript application with Tailwind/Radix tokens
 
 The prototype is never imported or built by a V1 check. Synthetic local data only.
 
 | Gate | Requirement | Command / evidence | Must prove |
 | --- | --- | --- | --- |
-| G-01 | FOUND-01 | ADR checkpoint in Plan 01 | D-01–D-07, repository ownership, AWS/Cognito controls and package provenance are approved before installs or provisioning. |
-| API toolchain | FOUND-01 | pnpm --dir ../movune-api run api-client:check; test toolchain; typecheck; build | Canonical OpenAPI generates checked @leonardoblauth/movune-api-client; local PostgreSQL is disposable and synthetic. |
+| G-01 | FOUND-01 | ADR checkpoint in Plan 01 | D-01–D-08, repository ownership, NestJS/Fastify, Drizzle, Web design boundary, AWS/Cognito controls and package provenance are approved before installs or provisioning. |
+| API toolchain | FOUND-01 | pnpm --dir ../movune-api run api-client:check; test toolchain; typecheck; build | Canonical contract-first OpenAPI generates checked @leonardoblauth/movune-api-client; Nest tests use the Fastify adapter and local PostgreSQL is disposable and synthetic. |
 | Client release | FOUND-01 | Plan 11/02 human checkpoint plus GitHub Packages release record | Only movune-api publishes an exact private client version; movune-app has package-read only. |
-| Web toolchain | FOUND-01 | pnpm --dir ../movune-app test -- toolchain; typecheck; build | App is independently runnable and has no server/AWS dependency. |
+| Web toolchain | FOUND-01 | pnpm --dir ../movune-app test -- toolchain; typecheck; build | App is independently runnable, uses the approved Tailwind/Radix token boundary and has no server/AWS dependency. |
+| Infrastructure source | FOUND-01 | pnpm --dir ../movune-api run infra:synth | CDK source targets ECS/Fargate and can synthesize without provisioning or cloud credentials. |
 | Cross-repo tracer | FOUND-01 | API generation/API foundation test plus app foundation browser test | Pinned generated client invokes API-owned synthetic status probe; browser holds no provider/database access. |
 | Access policy | ACCESS-01 | API access-policy test and synthetic migration | Five independent access dimensions and organization/unit persistence backstop. |
 | Identity lifecycle | AUTH-01, AUTH-02 | API bootstrap, invitation, identity and session test suites | Organization-bound invite/activation, recovery nonenumeration, session rotation/revocation and redaction. |

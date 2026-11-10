@@ -14,12 +14,13 @@
 - **D-03:** Start with three simple roles: Administradora, Profissional and Recepção. The pilot may use only the roles it needs, but the model must support all three from the beginning.
 - **D-04:** Every effective authorization decision considers organization, accessible unit, enabled module, permission and responsibility. UI visibility is only a convenience layer; the API is authoritative. — **Reversibility:** one-way — weakening or retrofitting tenant/access boundaries after storing real clinical and financial data would require risky data and authorization migrations.
 - **D-05:** The initial clinic starts with one unit, while organization and unit remain first-class data and authorization boundaries from the first stored resource. The unit selector appears only when the signed-in user can access more than one unit.
-- **D-06:** Keep independent web and API applications. The API owns domain enforcement, authorization, persistence and auditability; the web app owns presentation and local interaction state. — **Reversibility:** costly — replacing this boundary later changes every operational contract and authorization path.
-- **D-07:** Use AWS as the managed V1 foundation: Amazon RDS for PostgreSQL in `sa-east-1` (São Paulo), Amazon Cognito for identity, Amazon S3 private storage and Amazon SES for transactional e-mail. The Movune API remains the authority for rules, authorization, persistence orchestration and auditability. Backend/frontend framework choices remain subject to the approved technical criteria. — **Reversibility:** costly — changing identity, database, storage and delivery providers after real records and sessions exist requires migration, credential rotation, data-transfer and continuity work.
+- **D-06:** The two implementation repositories remain independent. `movune-api` owns a NestJS/TypeScript modular monolith on the Fastify adapter, Drizzle migrations, server-only AWS adapters, authorization, auditability, contract-first OpenAPI and private generated-client publication. `movune-app` owns strict-TypeScript React/Vite and consumes only a pinned generated client. — **Reversibility:** costly — replacing these boundaries later changes every operational contract and release path.
+- **D-07:** AWS remains the managed V1 foundation: RDS PostgreSQL in `sa-east-1`, Cognito, private S3 and SES. API deployment targets ECS/Fargate, source lives under `movune-api/infra` in AWS CDK/TypeScript, and OpenTelemetry/CloudWatch provide technical telemetry distinct from auditability. — **Reversibility:** costly — changing providers after real records and sessions exist requires migration, credential rotation, data transfer and continuity work.
+- **D-08:** The Web uses Tailwind, Radix primitives and Movune-owned design tokens. The API writes a transactional outbox with its local domain change; SQS is introduced only for a concrete asynchronous consumer. — **Reversibility:** costly — replacing styling, module or durable-event boundaries after user-facing flows depend on them creates broad migration risk.
 
 ### the agent's Discretion
 
-The framework decision must be recorded in G-01 before installation, using the technical-selection criteria: React + Vite for the independent Web application and Fastify for the independent TypeScript API. It must not replace the selected AWS foundation or D-01–D-07.
+Exact package versions, CDK construct details, telemetry exporter configuration and the first asynchronous consumer remain controlled by the required provenance and deployment checkpoints. They do not reopen D-01–D-08.
 
 ### Deferred Ideas (OUT OF SCOPE)
 
@@ -94,8 +95,8 @@ O Cognito autentica a identidade; não decide organização, unidade, módulo, p
 | Amazon Cognito User Pools | Self-service sign-up desativado; criação administrativa server-side | Credenciais e tokens. [CITED: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-admin-create-user-policy.html] |
 | Amazon S3 | Bucket privado com Block Public Access | PDFs futuros; URL pré-assinada curta apenas após autorização. [CITED: https://docs.aws.amazon.com/AmazonS3/latest/userguide/granting-public-access.html] |
 | Amazon SES | Identidade/remetente verificado | Ativação, recuperação e alertas de segurança. [CITED: https://docs.aws.amazon.com/ses/latest/dg/verify-addresses-and-domains.html] |
-| Movune API independente | Fastify/TypeScript; API owns rules, access, persistence orchestration and audit | Regras, acesso, persistência e auditoria. [VERIFIED: docs/architecture/technical-foundations.md:313-353] |
-| Web independente | React + Vite | Apresentação, interação local e cliente HTTP limitado à origem pública do API. [VERIFIED: docs/architecture/technical-foundations.md:313-353] |
+| Movune API independente | NestJS/TypeScript on Fastify; API owns rules, access, persistence orchestration and audit | Regras, acesso, persistência e auditoria. |
+| Web independente | React + Vite strict TypeScript, Tailwind and Radix primitives | Apresentação, interação local e cliente HTTP limitado à origem pública do API. |
 
 ### Alternatives Considered
 
@@ -113,9 +114,11 @@ Todos os itens abaixo permanecem `[ASSUMED]` até o checkpoint humano do Plano 0
 
 | Package / scope | Official source to verify | Intended use | Status before G-01 |
 |---|---|---|---|
-| `fastify`, `@fastify/cookie`, `@fastify/cors`, `@fastify/helmet`, `@fastify/rate-limit` / API | npmjs.com + fastify.dev | API factory and central security plugins | `[ASSUMED]` |
+| `@nestjs/core`, `@nestjs/common`, `@nestjs/platform-fastify`, `fastify`, `@fastify/cookie`, `@fastify/cors`, `@fastify/helmet`, `@fastify/rate-limit` / API | npmjs.com + official repositories | Nest module composition, Fastify HTTP adapter and central security plugins | `[ASSUMED]` |
 | `@aws-sdk/client-cognito-identity-provider` / API only | npmjs.com + github.com/aws/aws-sdk-js-v3 | Server-only Cognito adapter | `[ASSUMED]` |
 | `pg`, `@types/pg`, `drizzle-orm`, `drizzle-kit` / API | npmjs.com + project repository | PostgreSQL driver, schema and migrations | `[ASSUMED]` |
+| `aws-cdk-lib`, `constructs` / API infra | npmjs.com + AWS CDK repository | TypeScript infrastructure source and synth checks only | `[ASSUMED]` |
+| `tailwindcss`, `@radix-ui/*` / Web | npmjs.com + official repositories | Movune design tokens and accessible unstyled primitives | `[ASSUMED]` |
 | `@testcontainers/postgresql` / API dev | npmjs.com + node.testcontainers.org | Disposable local PostgreSQL 16 test harness | `[ASSUMED]` |
 | `react`, `react-dom`, `vite`, `@vitejs/plugin-react` / Web | npmjs.com + react.dev/vite.dev | Separate presentation application | `[ASSUMED]` |
 | `vitest`, `@playwright/test`, `typescript`, `eslint`, relevant `@types/*` / workspace dev | npmjs.com + project repository | Deterministic API/Web test, type and lint tools | `[ASSUMED]` |
@@ -186,7 +189,7 @@ Quando DOC-01 entrar em escopo, o API verifica acesso efetivo e emite URL pré-a
 
 1. Registrar G-01: AWS/`sa-east-1` resolvidos; documentar conta, IAM, rede, encryption/key ownership, origem, CORS/CSRF/cookies e retenções.
 2. Materializar manifests/workspace, toolchain API e PostgreSQL local descartável com dados sintéticos (Plano 11).
-3. Materializar runner Web React + Vite, entradas de build, Playwright e scripts raiz (Plano 13).
+3. Materializar runner Web React + Vite strict TypeScript, Tailwind tokens, Radix primitive boundary, Playwright e scripts raiz (Plano 13).
 4. Criar walking skeleton Web → API → RDS apenas com dados sintéticos.
 5. Migrar organizações, unidades, memberships, grants, sessões e auditoria; testar cinco negações D-04.
 6. Validar o contrato Cognito server-only, incluindo criação administrativa com entrega suprimida, contra double sintético e injetá-lo no composition root antes das rotas de ciclo de vida.
@@ -277,5 +280,5 @@ As questões abaixo não bloqueiam o planejamento nem autorizam provisionamento.
 
 ## Approved repository topology addendum
 
-This planning revision supersedes every earlier single-workspace interpretation in this research file. The current `movune` repository remains documentation and prototype only. `movune-api` owns Fastify, migrations, server-only AWS adapters, canonical OpenAPI and publication of private `@leonardoblauth/movune-api-client` through GitHub Packages. `movune-app` owns React + Vite and may consume only an exact published client version. A local development layout uses the three repositories as siblings; verification commands are repository-scoped. Neither application imports `movune-dashboard`, shares a filesystem package with the other, copies transport DTOs, or falls back to an unpublished file dependency.
+This planning revision supersedes every earlier single-workspace interpretation in this research file. The current `movune` repository remains documentation and prototype only. `movune-api` owns the NestJS API on Fastify, Drizzle migrations, server-only AWS adapters, canonical contract-first OpenAPI, CDK source and publication of private `@leonardoblauth/movune-api-client` through GitHub Packages. `movune-app` owns strict-TypeScript React + Vite, Tailwind, Radix primitives and may consume only an exact published client version. A local development layout uses the three repositories as siblings; verification commands are repository-scoped. Neither application imports `movune-dashboard`, shares a filesystem package with the other, copies transport DTOs, or falls back to an unpublished file dependency.
 **Valid until:** revalidar documentação AWS e versões exatas antes de provisionar.

@@ -29,8 +29,8 @@ Proposed paths come from `01-RESEARCH.md` architecture and validation sections; 
 | `../movune-api/tsconfig.json` | config | transform | — | none |
 | `../movune-api/.github/workflows/ci.yml` | config | batch | — | none |
 | `../movune-app/package.json` | config | batch | — | none; Web workspace scripts |
-| `../movune-api/src/app.ts` | service | request-response | — | none; new Fastify composition root |
-| `../movune-api/src/server.ts` | service | request-response | — | none |
+| `../movune-api/src/app.module.ts` | service | request-response | — | none; new NestJS composition root |
+| `../movune-api/src/main.ts` | service | request-response | — | none; Fastify adapter bootstrap |
 | `../movune-api/src/plugins/config.ts` | config | request-response | — | none |
 | `../movune-api/src/plugins/security.ts` | middleware | request-response | — | none |
 | `../movune-api/src/plugins/auth.ts` | middleware | request-response | — | none |
@@ -71,21 +71,37 @@ There is no safe source-code copy assignment because the V1 architecture does no
 
 ### Independent repository and contract pattern
 
-**Pattern:** three sibling repositories: `movune` remains documentation/prototype, `movune-api` is the independent Fastify/API workspace, and `movune-app` is the independent React/Vite workspace. `movune-api/openapi/openapi.yaml` is canonical. It deterministically generates and publishes private `@leonardoblauth/movune-api-client`; `movune-app` pins a released semver version through GitHub Packages. Do not install V1 dependencies inside the prototype dashboard, import the prototype, copy transport DTOs, use file/Git dependencies, or let the Web publish a client package.
+**Pattern:** three sibling repositories: `movune` remains documentation/prototype, `movune-api` is the independent NestJS modular-monolith API workspace using the Fastify adapter, and `movune-app` is the independent strict-TypeScript React/Vite workspace. `movune-api/openapi/openapi.yaml` is canonical and contract-first. It deterministically generates and publishes private `@leonardoblauth/movune-api-client`; `movune-app` pins a released semver version through GitHub Packages. Do not install V1 dependencies inside the prototype dashboard, import the prototype, copy transport DTOs, use file/Git dependencies, let Nest generate a competing OpenAPI source, or let the Web publish a client package.
 
 **Scripts to establish:** `test:api`, `test:web`, `lint`, `typecheck`, `build`, migration check and dependency/secret scanning. CI must run the corresponding deterministic controls; no CI result should be claimed until observed.
 
-**Testing convention to retain:** test an observable rule/contract with synthetic data. The prototype’s adjacent Node test style is a reference only, not a source-code analog. API tests should use Fastify injection; browser flows should use Playwright.
+**Testing convention to retain:** test an observable rule/contract with synthetic data. The prototype’s adjacent Node test style is a reference only, not a source-code analog. API tests should use Nest testing modules and the injected Fastify adapter; browser flows should use Playwright.
 
 ### API composition and security plugins
 
-**Files:** `../movune-api/src/app.ts`, `server.ts`, `plugins/config.ts`, `security.ts`, `errors.ts`
+**Files:** `../movune-api/src/app.module.ts`, `main.ts`, `modules/*`, `config/*`, `common/security/*`, `common/errors/*`
 
-**Pattern:** construct an app factory, validate configuration at startup, register exact-origin CORS/security headers/rate limits centrally, then register route modules. Keep `server.ts` to process startup/shutdown; tests import the factory rather than bind a port.
+**Pattern:** construct a Nest application factory with the Fastify adapter, validate configuration at startup, register exact-origin CORS/security headers/rate limits centrally, then import explicit application modules. Keep `main.ts` to process startup/shutdown; tests create the Nest testing module and call the injected Fastify adapter rather than bind a port.
 
 **Error/logging rule:** public auth failures are generic; structured logs/audit use explicit allowlists. Never serialize request bodies, passwords, tokens, `Authorization`, cookies, complete identity objects, clinical or financial payloads.
 
 **Avoid:** ad-hoc parsing middleware; reflected credentialed CORS; provider/service secrets in Web configuration; logging entire errors/requests.
+
+### Web design-system boundary
+
+**Files:** `../movune-app/src/styles/tokens.css`, `../movune-app/src/styles/index.css`, `../movune-app/src/components/ui/*`
+
+**Pattern:** Tailwind supplies layout and utility generation; Movune tokens define semantic visual values; Radix primitives provide accessible behavior for dialogs, menus, selects and popovers without imposing a visual theme. Keep copy and operational state in feature modules, not inside generic primitives.
+
+**Avoid:** importing the prototype stylesheet, arbitrary specialty-specific tokens, a second component-library theme, or a visually unreviewed Radix default.
+
+### Infrastructure and observability boundary
+
+**Files:** `../movune-api/infra/*`, `../movune-api/src/common/observability/*`, `../movune-api/src/common/outbox/*`
+
+**Pattern:** CDK TypeScript models intended AWS resources and can synthesize locally; deployment is a separate approved action. OpenTelemetry emits allowlisted technical telemetry to CloudWatch; Movune audit records remain domain history. A database transaction persists the domain change, audit event and outbox record together. SQS is not configured until a concrete asynchronous consumer exists.
+
+**Avoid:** provisioning from tests or CI, placing infrastructure in the Web repository, putting clinical/financial content or credentials into telemetry, and using logs as the audit trail.
 
 ### Database and authorization data boundary
 

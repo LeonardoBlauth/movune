@@ -52,7 +52,7 @@ Permitir que a profissional conduza o ciclo diário de atendimento — cliente, 
 - O mapeamento do protótipo atual está em `.planning/codebase/`.
 - O protótipo concentra boa parte da experiência em `movune-dashboard/app/page.tsx`, com regras puras e cenários sintéticos adjacentes.
 - O alvo técnico aprovado separa aplicação web e API; o servidor será a autoridade de domínio, autorização, persistência e auditoria.
-- O modelo técnico definitivo ainda não foi escolhido. A V1 não deve simplesmente transformar o protótipo atual em produção.
+- A V1 usará aplicação Web React + Vite com TypeScript estrito e uma API NestJS com adaptador Fastify, também em TypeScript estrito. A API será um monólito modular, com PostgreSQL/Drizzle, OpenAPI contract-first, infraestrutura CDK/ECS/Fargate e fronteiras explícitas de autorização e auditoria. A V1 não deve simplesmente transformar o protótipo atual em produção.
 
 ## Constraints
 
