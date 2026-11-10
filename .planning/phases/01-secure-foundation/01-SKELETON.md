@@ -7,7 +7,7 @@
 
 `movune-app/src/main.tsx → App.tsx → pinned @leonardoblauth/movune-api-client → NestJS module on Fastify → foundation-probe → Drizzle migration → disposable synthetic PostgreSQL`
 
-Plans 11 and 13 establish independent API and Web manifests plus reviewed first lockfiles on feature branches rooted at `dev`. Plans 14–20 add the API contract/generation, Nest/Fastify, Drizzle/PostgreSQL, CDK/release, React/Tailwind/Radix and read-only registry seams in small slices. Plan 02 proves the API tracer; Plan 23 requires review before identity/access expansion; Plans 25 and 26 provide owner-approved API feature integration to `dev`, after which Plan 21 creates the owner-approved immutable package tag and Plan 22 pins it in the Web tracer. Plan 24 requires owner approval before pushing the remaining Web feature branch and opening its PR to `dev`. No slice uses the dashboard prototype, a real AWS resource, identity data or a service secret.
+Plans 11 and 13 establish independent API and Web manifests plus reviewed first lockfiles on feature branches rooted at `dev`. The API bootstrap branch owns Plans 14–17 and 02: API contract/generation, Nest/Fastify, Drizzle/PostgreSQL, CDK/release and the initial tracer. Plan 23 requires review before that bootstrap branch is integrated to `dev` in Plans 25/26; Plan 26 then creates the separate identity branch from updated `dev`, Plan 21 creates the owner-approved immutable package tag from the reviewed bootstrap commit, and Plans 03–07, 10 and 12 proceed only on the identity branch. Plans 20 and 22 build and validate the read-only registry/Web tracer on the separate app branch. Plan 24 requires separate owner approval before pushing identity and Web feature branches and opening their PRs to `dev`. No slice uses the dashboard prototype, a real AWS resource, identity data or a service secret.
 
 ## Decision and readiness ledger
 
@@ -46,8 +46,8 @@ Every domain/foundation action is evaluated by D-04. For `identity.session.self`
 2. Plans 11/13: independent API/Web manifests and reviewed initial lockfiles.
 3. Plans 14–20: small API and Web foundation slices for generation, server, database, synth, UI and CI.
 4. Plan 02: tested API synthetic database tracer.
-5. Plans 25/26: explicit owner approval to open, review and merge the API feature PR to `dev`, never `master`.
-6. Plan 21: explicit owner approval and immutable client-release tag on the reviewed `dev` commit.
+5. Plans 25/26: explicit owner approval to open, review and merge the bootstrap API feature PR to `dev`, then create the identity API branch from that updated `dev` head; never `master`.
+6. Plan 21: explicit owner approval and immutable client-release tag on the reviewed bootstrap `dev` commit.
 7. Plan 22: exact released-client Web tracer.
 7. Plan 23: explicit API tracer integration review before identity/access expansion.
 8. Plan 03: access migration and five-dimension pure policy.
@@ -59,7 +59,7 @@ Every domain/foundation action is evaluated by D-04. For `identity.session.self`
 14. Plan 08: public identity routes.
 15. Plan 09: authenticated shell, unit context and personal sessions UI.
 16. Plan 10: browser security regression and CI.
-17. Plan 24: owner-approved remaining Web feature-branch push and PR to `dev`, never to `master`.
+17. Plan 24: separate owner-approved identity API and Web feature-branch pushes and PRs to `dev`, never to `master`.
 
 ## Deferred boundary
 
