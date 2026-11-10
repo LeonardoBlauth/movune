@@ -27,6 +27,7 @@
 
 **Commit:** `ad2f898`  
 **Verification: passed.**
+Verification status: passed
 
 No AWS resource was provisioned, no package was published, and no SQS
 consumer, Web publication path or cloud credential was introduced.
