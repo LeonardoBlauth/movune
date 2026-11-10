@@ -23,5 +23,7 @@ is an ancestor of `origin/dev`. It is not an ancestor of `origin/master`.
 
 **Verification status: passed**
 
+Reviewed dev SHA: 2672e7b19ec272757b90fd644939629c7ef6271e
+
 No package was published, no client tag was created and no master mutation or
 AWS operation occurred.
