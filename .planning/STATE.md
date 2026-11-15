@@ -2,7 +2,7 @@
 gsd_state_version: 1.0
 milestone: V1
 status: reconciliation-needed
-stopped_at: Phase 2 requirements reconciled; full API integration gate blocked because Docker Desktop is unavailable
+stopped_at: Phase 2 final deterministic validation passed; formal plan audit remains pending
 last_updated: "2026-11-15T00:00:00-03:00"
 state_head: documentation-baseline-pending-commit
 progress:
@@ -21,7 +21,7 @@ current_phase_name: Phase 3 preparation
 See: `.planning/PROJECT.md` (updated 2026-11-09)
 
 **Core value:** Permitir o ciclo diário de atendimento com poucos passos, contexto claro e histórico preservado.
-**Current focus:** Restore the Docker runtime, rerun the Phase 2 final gate, then reconcile the formal plan audit before starting the next new Phase 3 slice.
+**Current focus:** Reconcile the formal plan audit before starting the next new Phase 3 slice.
 
 ## Current Position
 
@@ -32,7 +32,7 @@ See: `.planning/PROJECT.md` (updated 2026-11-09)
 
 ## Next Action
 
-Restore Docker Desktop and rerun the API integration/migration gate. Then audit imported plan artifacts before starting Phase 3 from the authoritative Agenda plan; preserve the booking draft and defer client creation until final joint confirmation.
+Audit imported plan artifacts before starting Phase 3 from the authoritative Agenda plan; preserve the booking draft and defer client creation until final joint confirmation.
 
 ## Constraints to Preserve
 

@@ -18,7 +18,10 @@
 
 ## Final gate status
 
-The full API suite and disposable migration gate were re-run on 2026-11-15 but could not start because Testcontainers could not reach the local `desktop-linux` Docker daemon. The Docker Desktop Windows service was stopped and could not be started without local administrator privileges. This is an environment blocker, not a passing final gate; rerun the full API gate after Docker Desktop is available.
+After Docker Desktop was restored on 2026-11-15, the full API and Web gates passed:
+
+- API: frozen install, 47 test files / 95 tests, disposable migration, generated-client check, typecheck and build.
+- Web on `origin/dev` (`9a1f183`): frozen install, 14 Playwright tests, typecheck and production build.
 
 ## Deferred to Phase 3
 
