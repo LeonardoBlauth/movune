@@ -25,7 +25,7 @@
 ### Phase 2: Clients and context
 **Goal:** Authorized users can build one trusted client identity and preserve context across their work.
 **Mode:** mvp
-**Status:** Complete — 2026-11-15
+**Status:** Requirements reconciled — final deterministic validation blocked by the local Docker runtime on 2026-11-15
 
 **Success Criteria:**
 1. Quick registration detects definite and possible duplicates without creating a record prematurely.
