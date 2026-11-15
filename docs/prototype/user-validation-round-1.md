@@ -47,6 +47,7 @@ Incluir, quando possível, pessoas com níveis diferentes de familiaridade com s
 3. Não explicar previamente onde ficam os recursos nem como executar as tarefas.
 4. Não concluir criação de agendamento, pagamento, plano, interesse em espera ou qualquer ação que altere o estado sintético. Se for necessário testar uma confirmação em sessão futura, preparar um ambiente resetável e obter autorização explícita.
 5. Registrar observações durante a sessão sem interromper a pessoa; pedir esclarecimento somente após a tarefa ou quando ela declarar que terminou.
+6. Tratar cada tarefa como independente: antes de iniciá-la, restaurar o ponto de partida indicado na própria tarefa. Não presumir que uma tarefa anterior deixou a pessoa no contexto necessário para a próxima.
 
 ## Roteiro moderado — 45 minutos
 
@@ -83,6 +84,8 @@ Observar: leitura do cabeçalho, compreensão da navegação e quaisquer termos 
 
 ### Tarefa 1 — Localizar e compreender um atendimento individual
 
+**Ponto de partida:** Agenda, na semana de 13 a 19 de setembro de 2026.
+
 **Cenário para ler:**
 
 > Você recebeu uma dúvida sobre o atendimento de Fisioterapia de Ana Souza no meio da semana. Encontre esse atendimento e me diga o que você entende sobre ele antes de realizar qualquer alteração.
@@ -100,6 +103,8 @@ Observar: leitura do cabeçalho, compreensão da navegação e quaisquer termos 
 **Observar:** busca de informação, leitura de estados, uso do drawer, retorno ao contexto anterior, troca ou perda de identidade/ocorrência.
 
 ### Tarefa 2 — Revisar um novo atendimento com limite de frequência
+
+**Ponto de partida:** Agenda, na semana de 13 a 19 de setembro de 2026.
 
 **Cenário para ler:**
 
@@ -122,6 +127,8 @@ Observar: leitura do cabeçalho, compreensão da navegação e quaisquer termos 
 
 ### Tarefa 3 — Avaliar uma turma de Pilates lotada e a lista de espera
 
+**Ponto de partida:** Agenda, na semana de 13 a 19 de setembro de 2026.
+
 **Cenário para ler:**
 
 > Uma pessoa quer participar da turma de Pilates de 17 de setembro, às 10h30. Verifique se há vaga e explique o que você faria com esse interesse. Não confirme nenhuma ação.
@@ -141,6 +148,8 @@ Observar: leitura do cabeçalho, compreensão da navegação e quaisquer termos 
 
 ### Tarefa 4 — Consultar a situação financeira da cliente
 
+**Ponto de partida:** contexto individual de Ana Souza, na aba **Detalhes**.
+
 **Cenário para ler:**
 
 > Agora, consulte a situação financeira de Ana Souza. Quero que você me diga qual plano está ativo, se há alguma pendência e onde você procuraria pagamentos anteriores. Não registre um pagamento.
@@ -157,6 +166,8 @@ Observar: leitura do cabeçalho, compreensão da navegação e quaisquer termos 
 **Observar:** entendimento de permissão financeira, separação entre pagamento e clínica/agenda, interpretação de vencimento, ação de registrar pagamento e ações de renovação/reativação quando visíveis.
 
 ### Tarefa 5 — Localizar um lançamento no Financeiro
+
+**Ponto de partida:** área **Financeiro**, na visão **Geral**.
 
 **Cenário para ler:**
 

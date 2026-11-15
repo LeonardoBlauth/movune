@@ -15,9 +15,9 @@
 
 ### Clients
 
-- [ ] **CLIENT-01**: Um usuário cria um cliente por cadastro progressivo com revisão de duplicidade por documento, telefone e e-mail.
+- [x] **CLIENT-01**: Um usuário cria um cliente por cadastro progressivo com revisão de duplicidade por documento, telefone e e-mail.
 - [ ] **CLIENT-02**: Um usuário inicia cadastro contextual da Agenda sem perder o rascunho e só cria cliente e ocorrência na confirmação final.
-- [ ] **CLIENT-03**: Um usuário autorizado consulta um contexto único de cliente com dados, agendamentos, atividades, clínica e Financeiro pertinentes.
+- [x] **CLIENT-03**: Um usuário autorizado consulta um contexto único de cliente com os dados administrativos pertinentes; contextos de Agenda, atividades, clínica e Financeiro são acrescentados somente com seus módulos autoritativos.
 
 ### Agenda
 
@@ -82,7 +82,8 @@
 | Requirement | Phase | Status |
 | --- | --- | --- |
 | FOUND-01, AUTH-01, AUTH-02, ACCESS-01, ACCESS-02 | Phase 1 | Pending |
-| CLIENT-01, CLIENT-02, CLIENT-03 | Phase 2 | Pending |
+| CLIENT-01, CLIENT-03 | Phase 2 | Complete — 2026-11-15 |
+| CLIENT-02 | Phase 3 | Pending — cadastro contextual confirma cliente e ocorrência juntos |
 | AGENDA-01, AGENDA-02, AGENDA-03, AGENDA-04, AGENDA-05 | Phase 3 | Pending |
 | PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04 | Phase 4 | Pending |
 | PILATES-01, PILATES-02, PILATES-03 | Phase 5 | Pending |
@@ -96,4 +97,4 @@
 
 ---
 *Requirements defined: 2026-11-09*  
-*Last updated: 2026-11-09 after initial V1 definition*
+*Last updated: 2026-11-15 after Phase 2 reconciliation*

@@ -5,7 +5,7 @@
 | Phase | Goal | Requirements |
 | --- | --- | --- |
 | 1 | Establish the secure operational foundation | FOUND-01, AUTH-01–02, ACCESS-01–02 |
-| 2 | Create the authorized client context | CLIENT-01–03 |
+| 2 | Create the authorized client context | CLIENT-01, CLIENT-03 |
 | 3 | Deliver an authoritative shared Agenda | AGENDA-01–05 |
 | 4 | Deliver the full Physiotherapy operational cycle | PHYSIO-01–04 |
 | 5 | Deliver collective Pilates without losing individual accountability | PILATES-01–03 |
@@ -25,11 +25,13 @@
 ### Phase 2: Clients and context
 **Goal:** Authorized users can build one trusted client identity and preserve context across their work.
 **Mode:** mvp
+**Status:** Complete — 2026-11-15
 
 **Success Criteria:**
 1. Quick registration detects definite and possible duplicates without creating a record prematurely.
-2. A contextual Agenda registration preserves the booking draft and commits only with the appointment.
-3. The client workspace exposes only authorized administrative, clinical, appointment and financial context.
+2. The client workspace exposes only the authorized administrative context available at this stage; it does not simulate Agenda, Clinical or Finance workflows.
+
+**Sequencing note:** CLIENT-02, contextual registration coupled to a final Agenda confirmation, belongs to Phase 3. It must preserve the booking draft and create the client and occurrence only together.
 
 ### Phase 3: Shared Agenda
 **Goal:** The clinic can plan real work against authoritative availability and resource constraints.
