@@ -23,9 +23,9 @@ patterns-established:
   - Cancelled occurrences are historical records excluded from active Agenda range queries and capacity allocation.
 requirements-completed: [CLIENT-02, AGENDA-02, AGENDA-05]
 actuals:
-  tokens: 17190
+  tokens: 17422
   tasks: 3
-  commits: 4
+  commits: 6
 coverage:
   - id: D1
     description: Atomic contextual client and occurrence confirmation with duplicate recheck and rollback.
@@ -66,6 +66,7 @@ Contextual registration now commits the masked client record, current-unit link,
 - Added `POST /agenda/occurrences/{occurrenceId}/cancel` and authorized `GET .../history`. Cancellation retains the occurrence and records actor, time, and reason, but excludes the row from active range/capacity queries. It neither creates nor implies session, credit, replacement, clinical, or payment effects.
 - Added cancellation migration/history action support and explicit creation history for direct Agenda occurrences.
 - Added integration coverage for final capacity conflict rollback, definitive and acknowledged possible duplicates, concurrent final confirmation, availability release, retained history, and generated contract privacy boundaries.
+- Enforced the strict contextual input allowlist so browser-supplied organization or permission claims are rejected rather than silently ignored.
 
 ## Task Commits
 
@@ -73,6 +74,8 @@ Contextual registration now commits the masked client record, current-unit link,
 2. **Task 1 GREEN: atomic contextual confirmation** — `385a024` (`feat`)
 3. **Task 2 RED: cancellation/history contract** — `a83c045` (`test`)
 4. **Task 2 GREEN: historical cancellation** — `4263b60` (`feat`)
+5. **Security RED: contextual authority claims** — `bbfe80a` (`test`)
+6. **Security GREEN: strict contextual allowlist** — `4549df9` (`fix`)
 
 ## Verification
 
@@ -107,6 +110,14 @@ Contextual registration now commits the masked client record, current-unit link,
 - **Files modified:** `drizzle/0011_agenda_cancellation.sql`, `scripts/migrate-test.mjs`, `src/db/schema.ts`
 - **Verification:** `pnpm run db:migrate:test` passed.
 - **Commit:** `4263b60`
+
+**3. [Rule 2 - Input validation] Rejected untrusted contextual authority fields.**
+- **Found during:** Post-task threat-surface scan.
+- **Issue:** The generated contract prohibited extra fields, but the server parser selected recognized fields and silently accepted browser-supplied organization or permission claims.
+- **Fix:** Added a server-side allowlist plus RED integration evidence; effective organization, unit permission, and role remain resolved only from server access.
+- **Files modified:** `src/modules/agenda/agenda.schema.ts`, `test/agenda-joint-confirmation.integration.test.ts`
+- **Verification:** focused Docker integration test and `pnpm run typecheck` passed.
+- **Commit:** `4549df9`
 
 ## Known Stubs
 
