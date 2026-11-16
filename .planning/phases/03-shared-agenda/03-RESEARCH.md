@@ -231,17 +231,15 @@ ALTER TABLE agenda_resource_reservations
 | A1 | The exact relational representation for shared resources and collective capacity is not yet selected by normative documentation. | Architecture Patterns | Planner must keep it as an explicit schema/design task and not assert an unapproved capacity model. |
 | A2 | The client+occurrence transaction can reuse the existing clients service without an interface change. | Existing-Code Findings | The API may require a narrower transactional application service/repository boundary. |
 
-## Open Questions
+## Resolved Planning Boundaries
 
 1. **Capacity storage mechanism for Phase 3 shared collective availability**
-   - What we know: AGENDA-03 requires preventing capacity overbooking, and Phase 5 owns participant-level reservation behavior. [VERIFIED: `.planning/REQUIREMENTS.md`; `.planning/phases/03-shared-agenda/03-CONTEXT.md` §Deferred Ideas]
-   - What's unclear: The normative documents do not select the exact Phase 3 persistence representation that proves capacity safely without prematurely implementing Pilates reservations.
-   - Recommendation: Plan an explicit design/checkpoint task that documents the minimal shared capacity reservation abstraction and its concurrency invariant before migration implementation.
+   - Constraint: AGENDA-03 requires preventing capacity overbooking, while Phase 5 owns participant-level reservation behavior. [VERIFIED: `.planning/REQUIREMENTS.md`; `.planning/phases/03-shared-agenda/03-CONTEXT.md` §Deferred Ideas]
+   - Resolution: Plan `03-01` begins with a human decision checkpoint before any migration selects the minimal server-owned capacity invariant and its simultaneous-write proof. The plan intentionally does not assume a representation or introduce participant reservations, waiting-list behavior or other Phase 5 functionality.
 
 2. **Detailed recurrence policy beyond the locked atomic scope**
-   - What we know: Finite preview, weekday-specific times, preserved past, explicit scopes and all-or-nothing confirmation are locked. [VERIFIED: `.planning/phases/03-shared-agenda/03-CONTEXT.md` D-03–D-04]
-   - What's unclear: The detailed operational documentation says recurrence remains subject to pilot validation.
-   - Recommendation: Implement only the locked Phase 3 inputs and scopes; make any unapproved exception an explicit validation error rather than adding inferred behavior. [VERIFIED: `docs/product/core-flows.md` §Finite recurrence direction]
+   - Constraint: Finite preview, weekday-specific times, preserved past, explicit scopes and all-or-nothing confirmation are locked. [VERIFIED: `.planning/phases/03-shared-agenda/03-CONTEXT.md` D-03–D-04]
+   - Resolution: Plan `03-02` implements only those locked inputs and scopes. Any unapproved exception is rejected with an explicit validation error rather than inferred as additional recurrence behavior. [VERIFIED: `docs/product/core-flows.md` §Finite recurrence direction]
 
 ## Environment Availability
 
