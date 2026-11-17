@@ -16,16 +16,16 @@
 ### Clients
 
 - [x] **CLIENT-01**: Um usuário cria um cliente por cadastro progressivo com revisão de duplicidade por documento, telefone e e-mail.
-- [ ] **CLIENT-02**: Um usuário inicia cadastro contextual da Agenda sem perder o rascunho e só cria cliente e ocorrência na confirmação final.
+- [x] **CLIENT-02**: Um usuário inicia cadastro contextual da Agenda sem perder o rascunho e só cria cliente e ocorrência na confirmação final.
 - [x] **CLIENT-03**: Um usuário autorizado consulta um contexto único de cliente com os dados administrativos pertinentes; contextos de Agenda, atividades, clínica e Financeiro são acrescentados somente com seus módulos autoritativos.
 
 ### Agenda
 
-- [ ] **AGENDA-01**: Um usuário autorizado consulta Agenda por semana, dia, profissional, sala/recurso e modalidade dentro da unidade atual.
-- [ ] **AGENDA-02**: Um usuário cria ou remarca uma ocorrência preservando o rascunho e recebendo conflito explícito de profissional, sala ou recurso.
-- [ ] **AGENDA-03**: A API impede confirmação concorrente de ocorrências que disputam recurso limitado ou capacidade já ocupada.
-- [ ] **AGENDA-04**: Um usuário configura recorrência finita com prévia, datas, escopo de edição e horários próprios por dia da semana quando aplicável.
-- [ ] **AGENDA-05**: Cancelamento libera disponibilidade, preserva histórico e mantém a consequência de sessão separada.
+- [x] **AGENDA-01**: Um usuário autorizado consulta Agenda por semana, dia, profissional, sala/recurso e modalidade dentro da unidade atual.
+- [x] **AGENDA-02**: Um usuário cria ou remarca uma ocorrência preservando o rascunho e recebendo conflito explícito de profissional, sala ou recurso.
+- [x] **AGENDA-03**: A API impede confirmação concorrente de ocorrências que disputam recurso limitado ou capacidade já ocupada.
+- [x] **AGENDA-04**: Um usuário configura recorrência finita com prévia, datas, escopo de edição e horários próprios por dia da semana quando aplicável.
+- [x] **AGENDA-05**: Cancelamento libera disponibilidade, preserva histórico e mantém a consequência de sessão separada.
 
 ### Physiotherapy
 
@@ -83,8 +83,8 @@
 | --- | --- | --- |
 | FOUND-01, AUTH-01, AUTH-02, ACCESS-01, ACCESS-02 | Phase 1 | Pending |
 | CLIENT-01, CLIENT-03 | Phase 2 | Complete — 2026-11-15 |
-| CLIENT-02 | Phase 3 | Pending — cadastro contextual confirma cliente e ocorrência juntos |
-| AGENDA-01, AGENDA-02, AGENDA-03, AGENDA-04, AGENDA-05 | Phase 3 | Pending |
+| CLIENT-02 | Phase 3 | Complete — 2026-11-17 |
+| AGENDA-01, AGENDA-02, AGENDA-03, AGENDA-04, AGENDA-05 | Phase 3 | Complete — 2026-11-17 |
 | PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04 | Phase 4 | Pending |
 | PILATES-01, PILATES-02, PILATES-03 | Phase 5 | Pending |
 | OFFER-01, OFFER-02, FIN-01, FIN-02, FIN-03, FIN-04 | Phase 6 | Pending |

@@ -34,8 +34,9 @@
 **Sequencing note:** CLIENT-02, contextual registration coupled to a final Agenda confirmation, belongs to Phase 3. It must preserve the booking draft and create the client and occurrence only together.
 
 ### Phase 3: Shared Agenda
-**Goal:** The clinic can plan real work against authoritative availability and resource constraints.
+**Goal:** As an authorized clinic user, I want to plan work against authoritative availability and resource constraints, so that appointments are scheduled without overbooking or relying on browser authority.
 **Mode:** mvp
+**Status:** Complete — final verification passed 5/5 on 2026-11-17
 
 **Success Criteria:**
 1. Week and day Agenda views show authorized occurrences, professionals, rooms and resource context.
