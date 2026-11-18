@@ -4,9 +4,9 @@
   "milestone": "V1",
   "phases": [],
   "next": {
-    "command": "/gsd:progress",
-    "label": "Show progress",
-    "reason": "Unsure of state — showing progress"
+    "command": "/gsd:progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 4 of 7 · 14% · executing"
   },
-  "updated_at": "2026-11-18T02:41:21.055Z"
+  "updated_at": "2026-11-18T03:03:46.324Z"
 }
