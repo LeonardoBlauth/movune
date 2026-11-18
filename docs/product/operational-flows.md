@@ -230,8 +230,12 @@ Late client absence or no-show
 Traceable professional exception for a late absence or no-show
 → replacement may be granted with justification
 
-Cancellation or another cause attributable to the clinic or responsible professional
-→ replacement granted without an expiry deadline while the client's related offer remains active; if that plan or package expires without renewal, it remains available for only one month after the expiry
+Offer-backed Physiotherapy cancellation
+→ a replacement under this rule is granted only when the cancellation is attributable to the clinic or the professional responsible for the appointment. The replacement has no deadline while the related offer or an effective renewal in the same chain is active. If the offer expires without renewal, the replacement expires one calendar month after the offer expires in the unit time zone.
+
+Standalone Physiotherapy cancellation attributable to the clinic or responsible professional
+→ one replacement tied to the original occurrence, recorded cause and effective cancellation instant. It expires exactly one calendar month after that instant in the unit time zone. Final confirmation at or after the cutoff is denied, including for a draft opened earlier.
+
 A replacement entitlement and an appointment are distinct records or domain facts conceptually, even if the final technical model represents them differently. Every replacement entitlement preserves its originating reason, including early client absence, approved no-show, clinic or responsible-professional cause, or preserved unused package credit.
 Every session or credit consumption must remain traceable. Reversing a consumption is restricted to a user with effective administrative permission, is available for up to seven calendar days after the scheduled end of its occurrence, requires a justification and preserves the original consumption in history rather than deleting it.
 ### 3.5 Monthly recurring expenses
@@ -353,7 +357,7 @@ Before, during or after the scheduled period, an authorized user may report an a
 - If the notice occurred less than three hours before the scheduled start, during or after the appointment, the status is Absent and the session consequence remains consumed by default. The authorized user may approve a replacement as a traceable exception, with a required justification; after approval, the same immediate-or-pending choice applies.
 - If no notice was received, the status is No-show. Its session consequence remains consumed by default and a replacement can only be granted as the same traceable exception. The authorized history of the client and occurrence records the no-show, never an absence. A user may add a justification to that no-show even when no replacement is granted; the justification remains part of the history.
 
-At the end of the calendar month, every pending replacement caused by a client absence or no-show must ask an authorized user whether to remove it or extend it. An extension requires a manually chosen new expiry date. A replacement caused by a cancellation or another cause attributable to the clinic or responsible professional has no expiry deadline while the client's related offer remains active; if that plan or package expires without renewal, it remains available for only one month after the expiry.
+At the end of the calendar month, every pending replacement caused by a client absence or no-show must ask an authorized user whether to remove it or extend it. An extension requires a manually chosen new expiry date. A replacement attributable to the clinic or responsible professional and linked to an offer has no deadline while the related offer remains active. If the offer expires without renewal, the replacement expires one calendar month after offer expiry. For a standalone Physiotherapy cancellation attributable to the clinic or responsible professional, the cutoff is exactly one calendar month from the effective cancellation. The unit time zone governs both deadlines. See §3.4 for the Physiotherapy expiry and final confirmation rules.
 
 Starting rescheduling from this flow opens a new scheduling draft associated with the replacement; it does not automatically create a future appointment. Leaving it pending creates a replacement entitlement visible in the authorized client context and, when relevant, as an actionable Dashboard pending item. A pending replacement does not appear as an Agenda occurrence because it has no date or time.
 

@@ -13,32 +13,38 @@
 | 7 | Make the pilot dependable, clear and ready to operate | AUDIT-01, DOC-01, UX-01–03, QUALITY-01 |
 
 ### Phase 1: Secure foundation
+
 **Goal:** The product has an agreed technical stack and safe identity, organization, unit and access boundaries.
 **Mode:** mvp
 
 **Success Criteria:**
+
 1. A user is created and activated only through an organization-bound flow.
 2. API operations enforce organization, unit, module and permission context.
 3. Session and recovery behavior do not disclose account existence or store credentials unsafely.
 4. The chosen stack, data boundaries and deployment assumptions are documented and testable.
 
 ### Phase 2: Clients and context
+
 **Goal:** Authorized users can build one trusted client identity and preserve context across their work.
 **Mode:** mvp
 **Status:** Complete — full deterministic API and Web validation passed on 2026-11-15
 
 **Success Criteria:**
+
 1. Quick registration detects definite and possible duplicates without creating a record prematurely.
 2. The client workspace exposes only the authorized administrative context available at this stage; it does not simulate Agenda, Clinical or Finance workflows.
 
 **Sequencing note:** CLIENT-02, contextual registration coupled to a final Agenda confirmation, belongs to Phase 3. It must preserve the booking draft and create the client and occurrence only together.
 
 ### Phase 3: Shared Agenda
+
 **Goal:** As an authorized clinic user, I want to plan work against authoritative availability and resource constraints, so that appointments are scheduled without overbooking or relying on browser authority.
 **Mode:** mvp
 **Status:** Complete — final verification passed 5/5 on 2026-11-17
 
 **Success Criteria:**
+
 1. Week and day Agenda views show authorized occurrences, professionals, rooms and resource context.
 2. Creation and remarcação preserve entered data and explain affected resource conflicts.
 3. Concurrent creation cannot overbook a professional, room, resource or collective capacity.
@@ -46,40 +52,92 @@
 5. Cancellation removes the active slot while retaining history and separating session consequence.
 
 ### Phase 4: Physiotherapy
-**Goal:** Individual care is scheduled, documented and reconciled with plan and replacement rules without implicit side effects.
+
+**Goal:** As an authorized clinic user, I want to schedule, document and reconcile individual Physiotherapy care against explicit eligibility and replacement rules, so that care stays traceable without implicit operational, clinical, or financial side effects.
 **Mode:** mvp
+**Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
+
+**Plans:** 10 plans
+
+Plans:
+**Wave 1**
+
+- [ ] 04-01-PLAN.md — Verify the shared Agenda eligibility and rescheduling contract before implementation.
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 04-08-PLAN.md — Enforce eligibility in shared Agenda creation, recurrence and ordinary rescheduling.
+
+**Wave 3** *(blocked on Wave 2 completion)*
+
+- [ ] 04-02-PLAN.md — Deliver attendance confirmation, administrative consumption reversal and traceable replacements from absence or Agenda cancellation.
+
+**Wave 4** *(blocked on Wave 3 completion)*
+
+- [ ] 04-03-PLAN.md — Establish scoped post-registration clinical authority, additive history and immutable anamnesis, progress and pain records.
+
+**Wave 5** *(blocked on Wave 4 completion)*
+
+- [ ] 04-04-PLAN.md — Verify the signed-PDF contract and exact AWS SDK provenance and document the private storage configuration.
+
+**Wave 6** *(blocked on Wave 5 completion)*
+
+- [ ] 04-09-PLAN.md — Implement private S3 upload and five-minute read for signed-anamnesis PDFs.
+
+**Wave 7** *(blocked on Wave 6 completion)*
+
+- [ ] 04-05-PLAN.md — Validate the integrated API contract and record the approved immutable client release.
+
+**Wave 8** *(blocked on Wave 7 completion)*
+
+- [ ] 04-06-PLAN.md — Pin the approved client and wire protected Agenda, attendance history, and authorized late replacement exceptions.
+
+**Wave 9** *(blocked on Wave 8 completion)*
+
+- [ ] 04-10-PLAN.md — Display offer-backed and standalone replacement outcomes from the existing Agenda cancellation dialog.
+
+**Wave 10** *(blocked on Wave 9 completion)*
+
+- [ ] 04-07-PLAN.md — Deliver protected client-context anamnesis, printing, PDF and session clinical workflows.
 
 **Success Criteria:**
-1. Eligible individual appointments can be scheduled under the appropriate offer context.
-2. Frequency and credits consider effective consequences and block final confirmation when fully allocated.
-3. Attendance, absence, no-show, consumption and replacement preserve policy, justification and history.
-4. Authorized clinical users can maintain fixed anamnesis, progress and pain history through addenda.
+
+1. Shared Agenda creates, repeats and moves eligible individual offer-backed or authorized standalone appointments. The Web makes ordinary remarcação unavailable starting at the scheduled start using the API decision. A rejected confirmation or move preserves the original state.
+2. The API derives the sole applicable offer, rejects inconsistent overlap with a typed result, and blocks final confirmation when effective consequences fully allocate the frequency or credits.
+3. Explicit attendance confirmation records Pending to Confirmed without consumption, clinical or financial consequences. Attendance, absence, no-show, consumption reversal and Agenda-triggered replacement preserve justification and history, including the one-month cutoff for clinic- or professional-cancelled standalone visits. A justified No-show appears in both authorized histories without an entitlement when no grant was made. Only the responsible professional or an authorized administrator can grant a late-absence or No-show exception, which requires a justification and yields a pending entitlement with a linked-draft action.
+4. After registration, an authorized clinician can maintain one initial anamnesis with filled or blank printing and private signed-PDF upload/read; one primary progress per session and pain baseline/history remain traceable through addenda and snapshots.
 
 ### Phase 5: Pilates
+
 **Goal:** Collective Pilates preserves one class occurrence and individual accountability for every participant.
 **Mode:** mvp
 
 **Success Criteria:**
+
 1. A class retains a maximum capacity of four and no duplicate participant reservation.
 2. Adding a client favors an applicable existing class with available capacity.
 3. A full class accepts chronological waiting interest but never promotes automatically.
 4. An authorized user can decide manually to reserve, keep or remove an interest with history.
 
 ### Phase 6: Offers and finance
+
 **Goal:** The clinic can manage offers, payments and financial pending items without conflating them with care events.
 **Mode:** mvp
 
 **Success Criteria:**
+
 1. Catalog offers are modality-scoped, version-safe for existing assignments and archived rather than deleted.
 2. Client offers support assignment, renewal and reactivation with preserved conditions and dates.
 3. Payments, pending amounts, reversals and recurring expenses are traceable and permission-bound.
 4. Client Finance and centralized Finance expose the appropriate context, actions and history.
 
 ### Phase 7: Pilot quality and readiness
+
 **Goal:** The V1 is safe to pilot with the initial clinic and remains simple in its day-to-day operation.
 **Mode:** mvp
 
 **Success Criteria:**
+
 1. Sensitive changes and clinical documents are auditable, access-controlled and recoverable.
 2. Desktop and mobile primary flows satisfy responsive, keyboard, text-enlargement and status-clarity checks.
 3. Main workspaces have consistent operational headers, one clear primary action and progressive disclosure.

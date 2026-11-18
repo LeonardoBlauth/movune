@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: V1
 status: ready-for-phase-4
 stopped_at: Phase 4 context gathered
-last_updated: "2026-11-17T13:41:48.157Z"
-state_head: b1fdf543872387c7ec7bb9fdb5fcfaada4a7bf60
+last_updated: "2026-11-18T02:41:20.975Z"
+state_head: ec830233e765899eb34187ad10d7b298fe2c373b
 progress:
   total_phases: 7
   completed_phases: 1
-  total_plans: 42
+  total_plans: 52
   completed_plans: 31
   percent: 14
-current_phase_name: Phase 4 ready
+current_phase_name: Physiotherapy
 ---
 
 # Project State

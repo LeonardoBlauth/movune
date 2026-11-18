@@ -164,7 +164,9 @@ Late client absence or no-show
 Exception for a late absence or no-show
 → the professional may manually approve a replacement after evaluating the reason and preserving a justification.
 
-At the end of that calendar month, any client-originated replacement still pending must be presented for an authorized user to remove or extend; an extension requires a manually chosen new expiry date. A replacement caused by an appointment cancellation or another cause attributable to the clinic or responsible professional has no expiry deadline while the client's related offer remains active. If that plan or package expires without renewal, that replacement remains available for only one month after the expiry.
+At the end of that calendar month, any client-originated replacement still pending must be presented for an authorized user to remove or extend. An extension requires a manually chosen new expiry date.
+
+For offer-backed Physiotherapy, a replacement attributable to the clinic or responsible professional has no deadline while the related offer remains active, including through an active renewal in the same offer chain. If the offer expires without renewal, the replacement expires one calendar month after the offer expires. For standalone Physiotherapy cancelled by the clinic or responsible professional, the replacement retains the standalone origin and expires exactly one calendar month after the effective cancellation. Calculate both deadlines in the unit time zone and recheck them on final booking confirmation.
 The system must not automatically decide whether a reason deserves a replacement.
 The policy applies to each participant individually, including within Pilates group classes.
 The configured policy may vary by clinic or unit + module; Movune must not assume that every clinic operates identically.
