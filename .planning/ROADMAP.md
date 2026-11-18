@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 1/10 plans executed
+**Plans:** 2/10 plans executed
 
 Plans:
 **Wave 1**
@@ -66,7 +66,7 @@ Plans:
 
 **Wave 2** *(blocked on Wave 1 completion)*
 
-- [ ] 04-08-PLAN.md — Enforce eligibility in shared Agenda creation, recurrence and ordinary rescheduling.
+- [x] 04-08-PLAN.md — Enforce eligibility in shared Agenda creation, recurrence and ordinary rescheduling.
 
 **Wave 3** *(blocked on Wave 2 completion)*
 
