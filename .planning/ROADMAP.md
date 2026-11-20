@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 7/10 plans executed
+**Plans:** 8/10 plans executed
 
 Plans:
 **Wave 1**
@@ -90,7 +90,7 @@ Plans:
 
 **Wave 8** *(blocked on Wave 7 completion)*
 
-- [ ] 04-06-PLAN.md — Pin the approved client and wire protected Agenda, attendance history, and authorized late replacement exceptions.
+- [x] 04-06-PLAN.md — Pin the approved client and wire protected Agenda, attendance history, and authorized late replacement exceptions.
 
 **Wave 9** *(blocked on Wave 8 completion)*
 
