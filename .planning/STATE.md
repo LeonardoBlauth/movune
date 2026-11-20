@@ -4,16 +4,16 @@ milestone: V1
 current_phase: 4
 current_phase_name: Physiotherapy
 status: executing
-stopped_at: Completed 04-09-PLAN.md
-last_updated: "2026-11-20T02:20:03.969Z"
-last_activity: 2026-11-19
-last_activity_desc: Verified guarded private signed-PDF upload, external creation and five-minute access.
-state_head: 83bfcbf64276fa9f0269471ff1e8e3f2e8aa6f4e
+stopped_at: Completed 04-05-PLAN.md
+last_updated: "2026-11-20T03:31:42.214Z"
+last_activity: 2026-11-20
+last_activity_desc: Published and resolved the approved immutable Physiotherapy API client.
+state_head: 7b0ef16a4ce8a7ab5dcf3ad0be049afc7f55ade1
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 52
-  completed_plans: 37
+  completed_plans: 38
   percent: 14
 ---
 
@@ -29,11 +29,11 @@ See: `.planning/PROJECT.md` (updated 2026-11-09)
 ## Current Position
 
 Phase: 4 of 7 (Physiotherapy)
-Plan: 7 of 10 in current phase
+Plan: 8 of 10 in current phase
 Status: Ready to execute
-Last activity: 2026-11-19 — Verified guarded private signed-PDF upload, external creation and five-minute access.
+Last activity: 2026-11-20 — Published and resolved the approved immutable Physiotherapy API client.
 
-Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 6 of 10 plans completed.
+Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 7 of 10 plans completed.
 
 - Observed implementation evidence covers the secure API/Web foundation and the administrative client foundation.
 - Phase 2 requirements were reconciled on 2026-11-15 from observed API and Web validation.
@@ -44,10 +44,11 @@ Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4
 - Phase 4 Plan 04-03 verified clinical access, initial anamnesis and printing, immutable progress and pain history, and atomic attendance and consumption effects with migration 0015.
 - Phase 4 Plan 04-04 verified the signed-PDF contract and generated client, documented private storage configuration, and recorded approval for both exact AWS SDK releases.
 - Phase 4 Plan 04-09 verified bounded S3 uploads, singleton external creation, and audited five-minute private reads with isolated storage.
+- Phase 4 Plan 04-05 verified the integrated API contract and published `0.1.9-physiotherapy.0`. The exact version resolved from the Web repository's configured registry and is recorded in `04-05-RELEASE.json`.
 
 ## Next Action
 
-Plan 04-05 is next in Wave 7. It validates the integrated API contract and records the separately approved immutable client release.
+Plan 04-06 is next in Wave 8 when Web execution is authorized. It uses the immutable `04-05-RELEASE.json` to pin the exact client version.
 
 ## Constraints to Preserve
 
@@ -57,13 +58,13 @@ Plan 04-05 is next in Wave 7. It validates the integrated API contract and recor
 - Do not turn UI visibility into authorization.
 
 ---
-*Last updated 2026-11-19 after Plan 04-09 completion.*
+*Last updated 2026-11-20 after Plan 04-05 completion.*
 
 ## Session
 
-**Last session:** 2026-11-20T02:20:03.762Z
-**Stopped at:** Completed 04-09-PLAN.md
-**Resume file:** .planning/phases/04-physiotherapy/04-05-PLAN.md
+**Last session:** 2026-11-20T03:31:42.077Z
+**Stopped at:** Completed 04-05-PLAN.md
+**Resume file:** .planning/phases/04-physiotherapy/04-06-PLAN.md
 
 ## Performance Metrics
 
@@ -75,6 +76,7 @@ Plan 04-05 is next in Wave 7. It validates the integrated API contract and recor
 | Phase 04 P03 | 19min | 3 tasks | 13 files |
 | Phase 04 P04 | 74min elapsed | 3 tasks | 5 files |
 | Phase 04 P09 | 19min | 2 tasks | 15 files |
+| Phase 04 P05 | 64min elapsed | 2 tasks | 10 files |
 
 ## Decisions
 
@@ -90,3 +92,4 @@ Plan 04-05 is next in Wave 7. It validates the integrated API contract and recor
 - [Phase 04]: Private signed-PDF configuration uses MOVUNE_PHYSIOTHERAPY_PDF_BUCKET and the existing MOVUNE_AWS_REGION.
 - [Phase 04]: The reserved external upload-attempt ID is the future anamnesis ID. The external record and signed association commit together.
 - [Phase 04]: Signed-PDF expiration uses the same whole-second precision as the S3 SigV4 timestamp.
+- [Phase 04]: The approved Physiotherapy API client is 0.1.9-physiotherapy.0 from merged API commit 43437fca2b11011e0fc4db81175deb9d4036115c.
