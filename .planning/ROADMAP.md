@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 8/10 plans executed
+**Plans:** 9/10 plans executed
 
 Plans:
 **Wave 1**
@@ -94,7 +94,7 @@ Plans:
 
 **Wave 9** *(blocked on Wave 8 completion)*
 
-- [ ] 04-10-PLAN.md — Display offer-backed and standalone replacement outcomes from the existing Agenda cancellation dialog.
+- [x] 04-10-PLAN.md — Display offer-backed and standalone replacement outcomes from the existing Agenda cancellation dialog.
 
 **Wave 10** *(blocked on Wave 9 completion)*
 
