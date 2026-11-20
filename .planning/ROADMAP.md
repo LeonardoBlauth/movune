@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 5/10 plans executed
+**Plans:** 6/10 plans executed
 
 Plans:
 **Wave 1**
@@ -82,7 +82,7 @@ Plans:
 
 **Wave 6** *(blocked on Wave 5 completion)*
 
-- [ ] 04-09-PLAN.md — Implement private S3 upload and five-minute read for signed-anamnesis PDFs.
+- [x] 04-09-PLAN.md — Implement private S3 upload and five-minute read for signed-anamnesis PDFs.
 
 **Wave 7** *(blocked on Wave 6 completion)*
 
