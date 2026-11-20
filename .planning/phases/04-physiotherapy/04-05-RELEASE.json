@@ -1,0 +1,7 @@
+{
+  "package": "@leonardoblauth/movune-api-client",
+  "version": "0.1.9-physiotherapy.0",
+  "apiCommit": "43437fca2b11011e0fc4db81175deb9d4036115c",
+  "tag": "api-client-v0.1.9-physiotherapy.0",
+  "resolutionEvidence": "GitHub Actions publication succeeded at https://github.com/LeonardoBlauth/movune-api/actions/runs/44667982499. GitHub Packages version: https://github.com/users/LeonardoBlauth/packages/npm/movune-api-client/1601664600. On 2026-11-20 at 03:29:34 UTC, pnpm view @leonardoblauth/movune-api-client@0.1.9-physiotherapy.0 version from ../movune-app-phase3 returned exactly 0.1.9-physiotherapy.0 from https://npm.pkg.github.com/ with dist.integrity sha512-Pm9Rjg9HZAC+xooUIV7awbz9/Hf5WEpgPoCQ9Sh6r3hETNdbi1fWStnm+8MVsAmCLHn9YTzwYYCzNkAktdmddw==."
+}
