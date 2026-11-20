@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 9/10 plans executed
+**Plans:** 10/10 plans executed
 
 Plans:
 **Wave 1**
@@ -98,7 +98,7 @@ Plans:
 
 **Wave 10** *(blocked on Wave 9 completion)*
 
-- [ ] 04-07-PLAN.md — Deliver protected client-context anamnesis, printing, PDF and session clinical workflows.
+- [x] 04-07-PLAN.md — Deliver protected client-context anamnesis, printing, PDF and session clinical workflows.
 
 **Success Criteria:**
 

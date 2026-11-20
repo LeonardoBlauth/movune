@@ -3,17 +3,16 @@ gsd_state_version: 1.0
 milestone: V1
 current_phase: 4
 current_phase_name: Physiotherapy
-status: executing
-stopped_at: Completed 04-10-PLAN.md
-last_updated: "2026-11-20T17:45:52.294Z"
+status: verifying
+stopped_at: Completed 04-07-PLAN.md
+last_updated: "2026-11-20T18:19:12.878Z"
 last_activity: 2026-11-20
-last_activity_desc: Verified protected Physiotherapy cancellation and linked replacements.
-state_head: 4eddb1147cfb83cd43608390fdb4bfe10966cf42
+state_head: c11e00967509755b037add75243a35fb55ca8d81
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 52
-  completed_plans: 40
+  completed_plans: 41
   percent: 14
 ---
 
@@ -24,16 +23,16 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-11-09)
 
 **Core value:** Permitir o ciclo diário de atendimento com poucos passos, contexto claro e histórico preservado.
-**Current focus:** Execute Phase 4 Physiotherapy on the verified shared Agenda boundary.
+**Current focus:** Verify Phase 4 Physiotherapy against the integrated API and App evidence.
 
 ## Current Position
 
 Phase: 4 of 7 (Physiotherapy)
 Plan: 10 of 10 in current phase
-Status: Ready to execute
-Last activity: 2026-11-20 — Verified protected Physiotherapy cancellation and linked replacements.
+Status: Ready for verification
+Last activity: 2026-11-20
 
-Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 9 of 10 plans completed.
+Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 10 of 10 plans executed.
 
 - Observed implementation evidence covers the secure API/Web foundation and the administrative client foundation.
 - Phase 2 requirements were reconciled on 2026-11-15 from observed API and Web validation.
@@ -47,10 +46,11 @@ Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4
 - Phase 4 Plan 04-05 verified the integrated API contract and published `0.1.9-physiotherapy.0`. The exact version resolved from the Web repository's configured registry and is recorded in `04-05-RELEASE.json`.
 - Phase 4 Plan 04-06 verified the Web pin, protected scheduling, attendance, scoped history and replacement decisions on `agent-phase4-physiotherapy-app`. The frozen install, typecheck, build and 30 Chromium tests passed. Aggregate requirements still await the remaining Web plans and phase verification.
 - Phase 4 Plan 04-10 verified protected Agenda cancellation, API-derived offer and standalone replacement deadlines, and final linked booking on `agent-phase4-physiotherapy-app` at `a1c228e`. Typecheck, build and 37 Chromium tests passed.
+- Phase 4 Plan 04-07 verified protected anamnesis, printing, immutable evolution and pain history, and private signed PDFs on `agent-phase4-physiotherapy-app` at `97feaa7`. The frozen install, typecheck, build and 50 Chromium regression cases passed. Synthetic review covered keyboard navigation, print layouts and reflow at 200% text size.
 
 ## Next Action
 
-Plan 04-07 is next in Wave 10 when execution is authorized. It delivers protected clinical workflows in the registered-client context.
+Phase 4 verification and the manual judgment boundaries in `04-VALIDATION.md` remain pending. The global Physiotherapy requirements await phase sign-off.
 
 ## Constraints to Preserve
 
@@ -60,12 +60,12 @@ Plan 04-07 is next in Wave 10 when execution is authorized. It delivers protecte
 - Do not turn UI visibility into authorization.
 
 ---
-*Last updated 2026-11-20 after Plan 04-10 completion.*
+*Last updated 2026-11-20 after Plan 04-07 completion.*
 
 ## Session
 
-**Last session:** 2026-11-20T17:45:51.949Z
-**Stopped at:** Completed 04-10-PLAN.md
+**Last session:** 2026-11-20T18:18:34.979Z
+**Stopped at:** Completed 04-07-PLAN.md
 **Resume file:** None
 
 ## Performance Metrics
@@ -81,6 +81,7 @@ Plan 04-07 is next in Wave 10 when execution is authorized. It delivers protecte
 | Phase 04 P05 | 64min elapsed | 2 tasks | 10 files |
 | Phase 04 P06 | 29min | 3 tasks | 17 files |
 | Phase 04 P10 | 14min | 2 tasks | 5 files |
+| Phase 04 P07 | 27min | 3 tasks | 9 files |
 
 ## Decisions
 
@@ -100,3 +101,4 @@ Plan 04-07 is next in Wave 10 when execution is authorized. It delivers protecte
 - [Phase 04]: The Web anchors server-issued reschedule expiry at request dispatch and honors typed start and eligibility denials from the final write.
 - [Phase 04]: A replacement draft opens the existing Agenda dialog with the scoped identifier returned by the generated draft operation.
 - [Phase 04]: The cancellation result identifies affected appointments for refresh. The refreshed operational context supplies the effective replacement and canonical time zone.
+- [Phase 04]: Clinical views require scoped API results. A signed PDF is opened after fresh authorization and an HTTPS/expiry check, then the app discards its access data.
