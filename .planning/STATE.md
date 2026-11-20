@@ -4,16 +4,16 @@ milestone: V1
 current_phase: 4
 current_phase_name: Physiotherapy
 status: executing
-stopped_at: Completed 04-03-PLAN.md
-last_updated: "2026-11-20T00:38:05.381Z"
+stopped_at: Completed 04-04-PLAN.md
+last_updated: "2026-11-20T01:57:31.999Z"
 last_activity: 2026-11-19
-last_activity_desc: Verified scoped clinical records, immutable addenda and atomic session effects.
-state_head: b046dc374662362457887ccd392dd770e59f0905
+last_activity_desc: Verified the private signed-PDF contract and exact AWS SDK provenance.
+state_head: 8c26d8a5bdd0ee8c0168fcf4c9860930095e6858
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 52
-  completed_plans: 35
+  completed_plans: 36
   percent: 14
 ---
 
@@ -29,11 +29,11 @@ See: `.planning/PROJECT.md` (updated 2026-11-09)
 ## Current Position
 
 Phase: 4 of 7 (Physiotherapy)
-Plan: 5 of 10 in current phase
+Plan: 6 of 10 in current phase
 Status: Ready to execute
-Last activity: 2026-11-19 — Verified scoped clinical records, immutable addenda and atomic session effects.
+Last activity: 2026-11-19 — Verified the private signed-PDF contract and exact AWS SDK provenance.
 
-Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 4 of 10 plans completed.
+Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 5 of 10 plans completed.
 
 - Observed implementation evidence covers the secure API/Web foundation and the administrative client foundation.
 - Phase 2 requirements were reconciled on 2026-11-15 from observed API and Web validation.
@@ -42,10 +42,11 @@ Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4
 - Phase 4 Plan 04-08 verified the additive migration and guarded scheduling flows. PHYSIO-01 and PHYSIO-02 remain pending in the global requirements ledger for the remaining browser and operational checks.
 - Phase 4 Plan 04-02 verified guarded attendance, atomic replacement booking and cancellation, and administrative reversal. The global Physiotherapy requirements still await the remaining integration and Web evidence.
 - Phase 4 Plan 04-03 verified clinical access, initial anamnesis and printing, immutable progress and pain history, and atomic attendance and consumption effects with migration 0015.
+- Phase 4 Plan 04-04 verified the signed-PDF contract and generated client, documented private storage configuration, and recorded approval for both exact AWS SDK releases.
 
 ## Next Action
 
-Plan 04-04 is next in Wave 5. It verifies the protected signed-anamnesis PDF contract.
+Plan 04-09 is next in Wave 6. It implements private signed-anamnesis PDF upload and five-minute read access.
 
 ## Constraints to Preserve
 
@@ -55,13 +56,13 @@ Plan 04-04 is next in Wave 5. It verifies the protected signed-anamnesis PDF con
 - Do not turn UI visibility into authorization.
 
 ---
-*Last updated 2026-11-19 after Plan 04-03 completion.*
+*Last updated 2026-11-19 after Plan 04-04 completion.*
 
 ## Session
 
-**Last session:** 2026-11-20T00:37:15.051Z
-**Stopped at:** Completed 04-03-PLAN.md
-**Resume file:** .planning/phases/04-physiotherapy/04-04-PLAN.md
+**Last session:** 2026-11-20T01:57:31.797Z
+**Stopped at:** Completed 04-04-PLAN.md
+**Resume file:** .planning/phases/04-physiotherapy/04-09-PLAN.md
 
 ## Performance Metrics
 
@@ -71,6 +72,7 @@ Plan 04-04 is next in Wave 5. It verifies the protected signed-anamnesis PDF con
 | Phase 04 P08 | 11min resumed | 2 tasks | 16 files |
 | Phase 04 P02 | 36min | 3 tasks | 17 files |
 | Phase 04 P03 | 19min | 3 tasks | 13 files |
+| Phase 04 P04 | 74min elapsed | 3 tasks | 5 files |
 
 ## Decisions
 
@@ -82,3 +84,5 @@ Plan 04-04 is next in Wave 5. It verifies the protected signed-anamnesis PDF con
 - [Phase 04]: Approved one persisted initial Physiotherapy anamnesis per organization and client, with private unit scope and justified append-only corrections.
 - [Phase 04]: Clinical access requires an effective physiotherapy.clinical grant, enabled Physiotherapy and registered-client unit scope. Reception is denied.
 - [Phase 04]: The first linked session pain save can apply D-04 once. Later observations require existing progress and preserve corrected attendance.
+- [Phase 04]: The user approved the two verified AWS SDK 3.1165.0 releases for the Plan 04-09 install.
+- [Phase 04]: Private signed-PDF configuration uses MOVUNE_PHYSIOTHERAPY_PDF_BUCKET and the existing MOVUNE_AWS_REGION.

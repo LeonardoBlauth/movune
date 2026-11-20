@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 4/10 plans executed
+**Plans:** 5/10 plans executed
 
 Plans:
 **Wave 1**
@@ -78,7 +78,7 @@ Plans:
 
 **Wave 5** *(blocked on Wave 4 completion)*
 
-- [ ] 04-04-PLAN.md — Verify the signed-PDF contract and exact AWS SDK provenance and document the private storage configuration.
+- [x] 04-04-PLAN.md — Verify the signed-PDF contract and exact AWS SDK provenance and document the private storage configuration.
 
 **Wave 6** *(blocked on Wave 5 completion)*
 
