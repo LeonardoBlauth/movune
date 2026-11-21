@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 16/18 plans executed
+**Plans:** 17/18 plans executed
 
 Plans:
 **Wave 1**
@@ -123,7 +123,7 @@ Plans:
 
 **Wave 16** *(after Wave 15)*
 
-- [ ] 04-18-PLAN.md — Guard delayed booking, cancellation, history, replacement and clinical callbacks across session and unit changes.
+- [x] 04-18-PLAN.md — Guard delayed booking, cancellation, history, replacement and clinical callbacks across session and unit changes.
 
 **Wave 17** *(after Wave 16)*
 

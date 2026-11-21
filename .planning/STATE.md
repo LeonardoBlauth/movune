@@ -4,15 +4,15 @@ milestone: V1
 current_phase: 4
 current_phase_name: Physiotherapy
 status: executing
-stopped_at: Completed 04-16-PLAN.md
-last_updated: "2026-11-21T14:14:39.057Z"
+stopped_at: Completed 04-18-PLAN.md
+last_updated: "2026-11-21T14:48:52.214Z"
 last_activity: 2026-11-21
-state_head: 04f2cde4d7287cfe3eb272b3b99a1f30f85ad8c7
+state_head: 7b789e37bf0e347662823afba0dce36bba264574
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 60
-  completed_plans: 47
+  completed_plans: 48
   percent: 14
 ---
 
@@ -28,11 +28,11 @@ See: `.planning/PROJECT.md` (updated 2026-11-09)
 ## Current Position
 
 Phase: 4 of 7 (Physiotherapy)
-Plan: 16 of 18 in current phase
+Plan: 17 of 18 in current phase
 Status: Ready to execute
 Last activity: 2026-11-21
 
-Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 16 of 18 plans executed.
+Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 17 of 18 plans executed.
 
 - Observed implementation evidence covers the secure API/Web foundation and the administrative client foundation.
 - Phase 2 requirements were reconciled on 2026-11-15 from observed API and Web validation.
@@ -53,10 +53,11 @@ Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4
 - Phase 4 Plan 04-14 verified the shared anamnesis, filled print and private signed PDFs across authorized linked units on API `58fa6b1`. All 294 API tests passed.
 - Phase 4 Plan 04-15 verified effective unit display names and selected-unit client detail and document reveal. All 296 API tests passed on `bddd459`, and the retained `0.1.10-physiotherapy.0` candidate and its digests are recorded in `04-15-SUMMARY.md`. Registry publication remains pending authorization.
 - Phase 4 Plan 04-16 verified named unit selection, protected session and registration isolation, scoped shared anamnesis, and the attendance drawer's D-23 reason requirement. The disposable frozen install, 66 Chromium tests, typecheck and build passed. The verified client and replayable source patch are recorded in `04-16-SUMMARY.md`.
+- Phase 4 Plan 04-18 verified that delayed booking, cancellation, history, replacement and clinical callbacks stay within their initiating session and unit. The disposable App passed 148 Chromium cases after 92 observed RED runs across 43 single-guard removals. The cumulative patch and exact client are recorded in `04-18-SUMMARY.md`.
 
 ## Next Action
 
-Plan 04-18 is next and uses the disposable App and digest-verified client recorded in `04-16-SUMMARY.md`. The real browser and API gate in 04-17, registry publication and the manual judgment boundaries in `04-VALIDATION.md` remain pending. The global Physiotherapy requirements await phase sign-off.
+Plan 04-17 is next. Its real browser and API gate uses the verified disposable App, cumulative source manifest and exact client recorded in `04-18-SUMMARY.md`. Registry publication, the manual judgment boundaries in `04-VALIDATION.md` and global Physiotherapy sign-off remain pending.
 
 ## Constraints to Preserve
 
@@ -66,12 +67,12 @@ Plan 04-18 is next and uses the disposable App and digest-verified client record
 - Do not turn UI visibility into authorization.
 
 ---
-*Last updated 2026-11-21 after Plan 04-16 completion.*
+*Last updated 2026-11-21 after Plan 04-18 completion.*
 
 ## Session
 
-**Last session:** 2026-11-21T14:14:38.919Z
-**Stopped at:** Completed 04-16-PLAN.md
+**Last session:** 2026-11-21T14:48:52.079Z
+**Stopped at:** Completed 04-18-PLAN.md
 **Resume file:** None
 
 ## Performance Metrics
@@ -94,6 +95,7 @@ Plan 04-18 is next and uses the disposable App and digest-verified client record
 | Phase 04 P14 | 10min | 2 tasks | 5 files |
 | Phase 04 P15 | 9min | 3 tasks | 10 files |
 | Phase 04 P16 | 25min resumed (approx.) | 3 tasks | 14 files |
+| Phase 04 P18 | 31 min | 3 tasks | 9 files |
 
 ## Decisions
 
@@ -125,3 +127,6 @@ Plan 04-18 is next and uses the disposable App and digest-verified client record
 - [Phase 04]: Scope protected query keys by session generation, unit revision, subject, organization and active unit. Keep credentials out of the key.
 - [Phase 04]: Clear local authority and cached protected results at session invalidation. Serialize request paths whose responses can change session cookies.
 - [Phase 04]: Treat the server's anamnesis and attendance action descriptors as the source of action availability.
+- [Phase 4]: Pass the original protected scope and record identity through completion and refresh callbacks.
+- [Phase 4]: Recheck the live scope after query cancellation and before invalidation.
+- [Phase 4]: Bind client and clinical history transport cancellation to the query signal supported by the existing API wrappers.
