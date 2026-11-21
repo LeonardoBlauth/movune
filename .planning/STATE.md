@@ -4,15 +4,15 @@ milestone: V1
 current_phase: 4
 current_phase_name: Physiotherapy
 status: executing
-stopped_at: Completed 04-13-PLAN.md
-last_updated: "2026-11-21T01:34:28.506Z"
+stopped_at: Completed 04-14-PLAN.md
+last_updated: "2026-11-21T01:46:10.489Z"
 last_activity: 2026-11-20
-state_head: 15eb434546ff5174d9c36f4c1f97113ba92cf81a
+state_head: 6a2ec517f724a7f4e7c611e072fa41cb0db04471
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 60
-  completed_plans: 44
+  completed_plans: 45
   percent: 14
 ---
 
@@ -28,11 +28,11 @@ See: `.planning/PROJECT.md` (updated 2026-11-09)
 ## Current Position
 
 Phase: 4 of 7 (Physiotherapy)
-Plan: 13 of 18 in current phase
+Plan: 14 of 18 in current phase
 Status: Ready to execute
 Last activity: 2026-11-20
 
-Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 13 of 18 plans executed.
+Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 14 of 18 plans executed.
 
 - Observed implementation evidence covers the secure API/Web foundation and the administrative client foundation.
 - Phase 2 requirements were reconciled on 2026-11-15 from observed API and Web validation.
@@ -50,10 +50,11 @@ Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4
 - Phase 4 Plan 04-11 verified exact-origin bearer preflight and the local Vite proxy on API `0b1f7a0` and App `7b7bf67`. Seven API session and nine Vite proxy tests passed.
 - Phase 4 Plan 04-12 verified the D-23 first-absence window on API `9ab0b50`, including post-end administrator scope, justification, local cutoff, actual notice and formal correction. All 241 API tests passed.
 - Phase 4 Plan 04-13 verified structural PDF admission on both private upload routes on API `156609c`, including the exact byte limit and zero upload side effects for malformed inputs. All 289 API tests passed.
+- Phase 4 Plan 04-14 verified the shared anamnesis, filled print and private signed PDFs across authorized linked units on API `58fa6b1`. All 294 API tests passed.
 
 ## Next Action
 
-Plan 04-14 is next. The real browser and API gate in 04-17 and the manual judgment boundaries in `04-VALIDATION.md` remain pending. The global Physiotherapy requirements await phase sign-off.
+Plan 04-15 is next. The real browser and API gate in 04-17 and the manual judgment boundaries in `04-VALIDATION.md` remain pending. The global Physiotherapy requirements await phase sign-off.
 
 ## Constraints to Preserve
 
@@ -63,12 +64,12 @@ Plan 04-14 is next. The real browser and API gate in 04-17 and the manual judgme
 - Do not turn UI visibility into authorization.
 
 ---
-*Last updated 2026-11-20 after Plan 04-13 completion.*
+*Last updated 2026-11-20 after Plan 04-14 completion.*
 
 ## Session
 
-**Last session:** 2026-11-21T01:34:28.365Z
-**Stopped at:** Completed 04-13-PLAN.md
+**Last session:** 2026-11-21T01:46:10.340Z
+**Stopped at:** Completed 04-14-PLAN.md
 **Resume file:** None
 
 ## Performance Metrics
@@ -88,6 +89,7 @@ Plan 04-14 is next. The real browser and API gate in 04-17 and the manual judgme
 | Phase 04 P11 | 7min | 2 tasks | 6 files |
 | Phase 04 P12 | 10min | 2 tasks | 5 files |
 | Phase 04 P13 | 15min | 2 tasks | 6 files |
+| Phase 04 P14 | 10min | 2 tasks | 5 files |
 
 ## Decisions
 
@@ -112,3 +114,5 @@ Plan 04-14 is next. The real browser and API gate in 04-17 and the manual judgme
 - [Phase 04]: First absence from Pending or Confirmed uses the D-23 operation that applies the actual-notice consequence.
 - [Phase 04]: The absence descriptor requires justification only inside the post-end administrative window.
 - [Phase 04]: PDF admission verifies indexed object frames and decodes only the cross-reference streams and required object streams within cumulative budgets.
+- [Phase 04]: Authorized reads of the shared anamnesis use the selected unit for access and audit and the original unit for clinical and storage provenance.
+- [Phase 04]: The action descriptors reflect record state and configured document storage. An existing baseline removes the baseline creation action.

@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 13/18 plans executed
+**Plans:** 14/18 plans executed
 
 Plans:
 **Wave 1**
@@ -111,7 +111,7 @@ Plans:
 
 **Wave 13** *(after Wave 12)*
 
-- [ ] 04-14-PLAN.md — Resolve the singleton anamnesis in authorized linked units.
+- [x] 04-14-PLAN.md — Resolve the singleton anamnesis in authorized linked units.
 
 **Wave 14** *(after Wave 13)*
 
