@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 15/18 plans executed
+**Plans:** 16/18 plans executed
 
 Plans:
 **Wave 1**
@@ -119,7 +119,7 @@ Plans:
 
 **Wave 15** *(after Wave 14)*
 
-- [ ] 04-16-PLAN.md — Carry explicit active-unit context across the protected Web workflows.
+- [x] 04-16-PLAN.md — Carry explicit active-unit context across the protected Web workflows.
 
 **Wave 16** *(after Wave 15)*
 

@@ -128,7 +128,7 @@ Confirm Docker/Testcontainers, available loopback ports and Chromium. The harnes
 | 12 | 04-13 PDF structure | Xref Index and decoded length, real catalog resolution, malformed and truncated cases, exact 10 MB and no storage side effects on rejection | ✅ 158 focused and 289 full API tests passed. Integrated Chromium remains in 04-17. |
 | 13 | 04-14 shared singleton anamnesis | Two-unit authorized read, guarded origin writes, private binding and negative tenant/link/permission cases | ✅ 118 tracer, 78 clinical and storage, and 294 full API tests passed. Integrated Chromium remains in 04-17. |
 | 14 | 04-15 unit metadata and client | Guarded named-unit projection, canonical generated artifacts and local candidate provenance | ✅ [verified local candidate](04-15-SUMMARY.md) |
-| 15 | 04-16 active unit | Verified packed-client build before testing, named selection, logout/relogin cache isolation, stale registration and clinical actions | ⬜ pending |
+| 15 | 04-16 active unit | Verified packed-client build before testing, named selection, logout/relogin cache isolation, stale registration and clinical actions | ✅ 66 Chromium tests passed with the verified local candidate |
 | 16 | 04-18 protected callbacks | Deferred booking, cancellation/history, replacement and clinical completions across unit switches and same-subject logout/relogin. Record intercepted RED/GREEN and cumulative source provenance. | ⬜ pending |
 | 17 | 04-17 integrated browser | Verified 04-18 handoff and loopback destinations, real login and bearer actions over CORS/proxy, stale-free SPA navigation, separate HTML check, booking/limit, absence and shared anamnesis | ⬜ pending |
 
