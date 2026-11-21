@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 14/18 plans executed
+**Plans:** 15/18 plans executed
 
 Plans:
 **Wave 1**
@@ -115,7 +115,7 @@ Plans:
 
 **Wave 14** *(after Wave 13)*
 
-- [ ] 04-15-PLAN.md — Expose effective unit labels and assemble the versioned generated-client candidate.
+- [x] 04-15-PLAN.md — Expose effective unit labels and assemble the versioned generated-client candidate.
 
 **Wave 15** *(after Wave 14)*
 
