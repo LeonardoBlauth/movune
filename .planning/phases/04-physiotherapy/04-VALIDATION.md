@@ -1,7 +1,7 @@
 ---
 phase: "04"
 slug: "physiotherapy"
-status: planned
+status: gaps_planned
 nyquist_compliant: true
 wave_0_complete: false
 created: "2026-11-17"
@@ -9,7 +9,20 @@ created: "2026-11-17"
 
 # Phase 04 — Validation Strategy
 
-Every result below is pending until its command is observed during execution on isolated synthetic data. Record failing focused tests before implementing each behavior and their GREEN results afterward.
+Record failing focused tests before implementing each gap and the corresponding GREEN results on isolated synthetic data. Phase completion requires the integrated browser gate in addition to the isolated API and intercepted browser suites.
+
+## Observed Baseline and Open Verification Gaps
+
+| Evidence | Observed baseline | Open gate |
+|---|---|---|
+| API integration and client generation | Plan 04-05 reports 219 API tests across 60 files, 89 focused tests, disposable migration, frozen install, generated-client drift, typecheck and build. The original immutable package is `0.1.9-physiotherapy.0`. See [04-05 summary](04-05-SUMMARY.md) and [release record](04-05-RELEASE.json). | Re-run on the gap candidate after 04-11 through 04-15. |
+| Chromium with intercepted responses | Plan 04-06 observed 30 cases, 04-10 observed 37, and 04-07 observed 50 combined Agenda, Clients and Physiotherapy cases, including synthetic print and reflow review. These runs verify Web handling of simulated API outcomes. See [04-06](04-06-SUMMARY.md), [04-10](04-10-SUMMARY.md) and [04-07](04-07-SUMMARY.md). | Retain these regressions and run the real API plus Web gate in 04-17. |
+| Browser transport | The phase verifier observed a local HTTP 204 preflight to the configured Web origin whose allow-headers omitted Authorization. The Vite proxy source also omitted the Agenda and Physiotherapy API subpaths. | 04-11 adds focused RED/GREEN tests. 04-17 must observe Chromium through both exact-origin CORS and the same-origin proxy. |
+| Attendance | The baseline ordinary-action window denies absence preview and recording after scheduled end. The product owner approved the first-absence matrix in D-23 and Operational Flows §6.1. | 04-12 verifies clock, role, actual notice, mandatory post-end justification and stale confirmation. 04-16 and 04-17 verify the protected drawer and real browser integration. |
+| Private signed PDFs | Plan 04-09 verified bounded upload, scoped key binding, isolated storage, and five-minute reads. Its structural check was the magic header, including success fixtures with header plus arbitrary bytes. See [04-09 summary](04-09-SUMMARY.md). | 04-13 verifies xref Index and decoded span, indexed catalog resolution, malformed and truncated cases, and the exact byte limit with private isolated storage. |
+| Active unit and registered-client anamnesis | Web source chooses the first accessible unit. The record constraint is unique by organization/client, while the read binds the record to its original unit. An authorized linked unit can therefore see a false empty state. | 04-14 proves the singleton and privacy controls. 04-15 and 04-16 deliver labels, explicit selection and scoped UI. |
+| Delayed protected callbacks | Booking, occurrence history/cancellation, replacement and clinical history have post-await UI or shared cache effects. Several existing keys omit session generation. | 04-18 proves that settled prior-scope reads and mutations cannot change the current route, state, feedback or cache across a unit change or a same-subject relogin. |
+| Real integrated Chromium with isolated providers | Pending. The baseline summaries establish no transport-and-database Chromium run for this phase. | 04-17 uses normal browser requests, real Nest/Fastify, real disposable PostgreSQL and test-only identity and storage provider adapters. Live Cognito, S3 and CloudTrail verification remain separately authorized manual boundaries. |
 
 ## Test Infrastructure and Sampling
 
@@ -20,7 +33,9 @@ Every result below is pending until its command is observed during execution on 
 | API release gate | `pnpm --dir ../movune-api-phase3 run verify:frozen`, `pnpm --dir ../movune-api-phase3 test`, `pnpm --dir ../movune-api-phase3 run db:migrate:test`, `pnpm --dir ../movune-api-phase3 run api-client:check`, `pnpm --dir ../movune-api-phase3 run typecheck`, `pnpm --dir ../movune-api-phase3 run build` |
 | Web focused tests | `$env:PLAYWRIGHT_PORT='4310'; pnpm --dir ../movune-app-phase3 test -- physiotherapy.spec.ts` |
 | Web regression and release gate | `pnpm --dir ../movune-app-phase3 test -- agenda.spec.ts`, `pnpm --dir ../movune-app-phase3 run verify:frozen`, `pnpm --dir ../movune-app-phase3 run typecheck`, `pnpm --dir ../movune-app-phase3 run build` |
-| Exact client release | Plans 04-01 and 04-04 respectively verify Agenda and signed-PDF contracts before handlers in 04-08 and 04-09. Plans 04-02 and 04-03 verify each operational and clinical contract before implementation. Plan 04-05 validates the integrated contract, regenerates the final versioned client, obtains human authorization and records matching commit, tag, exact version and registry evidence in immutable `04-05-RELEASE.json`. Plan 04-06 verifies and consumes that exact release before changing Web dependencies. |
+| Protected callback regressions added by 04-18 | `pnpm --dir "$env:PHASE04_APP_DIR" exec playwright test agenda.spec.ts physiotherapy.spec.ts --grep 'protected scope' --reporter=list`. Require named RED/GREEN scenarios in both transitions for booking, cancellation/history, replacement and clinical history/progress, including delayed cache continuations and positive current-scope actions. |
+| Integrated Chromium gate added by 04-17 | From the verified path handoff, run `pnpm --dir "$env:PHASE04_APP_DIR" exec playwright test --config playwright.physiotherapy-integration.config.ts --workers=1 --reporter=list`. Require four passed cases per project for `cors` and `proxy`, eight total, no skips. The transport subset runs three cases per project. |
+| Exact client release | The baseline 04-05 publication is recorded in immutable `04-05-RELEASE.json` and consumed by 04-06. For gap closure, 04-15-SUMMARY identifies the locally packed candidate. The later authorized immutable `04-15-RELEASE.json` binds the replacement pin to the approved API commit, tag, exact registry version and integrity. |
 
 Paths are relative to the planning repo. Complete the worktree preflight below before the first phase command. Run each focused check after its task, migration/type/build after an additive migration and drift checks after contract changes. A nonzero result, no matching tests, migration failure, stale client or unresolved package version fails the gate.
 
@@ -36,6 +51,14 @@ Before executing any plan, prepare the integrated Phase 3 API and App worktrees 
 1. For each path, run `git -C <path> rev-parse --show-toplevel`, `git -C <path> branch --show-current`, `git -C <path> rev-parse HEAD` and `git -C <path> status --short`. Confirm it is the expected API or App repository and that the prepared base is `dev`, with unrelated work preserved.
 2. Run `git -C <path> merge-base --is-ancestor <verified-phase3-commit> HEAD` for each row and require exit code zero. Confirm the integrated evidence in [Phase 3 verification](../03-shared-agenda/03-VERIFICATION.md). Record an alternate worktree path only after verifying the same repository and integrated `dev` ancestry and then use that verified path in all plan commands and file references.
 3. If the Git workflow uses a Phase 04 topic branch, base it on the recorded integrated `dev` commit. Before each plan, verify the actual execution branch and `git -C <path> merge-base --is-ancestor <recorded-dev-commit> HEAD`. On a missing worktree, wrong repository/branch, failed ancestry check or unrelated changes that make execution unsafe, stop and resolve the workspace before running pnpm, applying a migration or editing implementation files. The sibling `../movune-api` and `../movune-app` paths were on unrelated feature branches at planning time.
+
+### Gap Execution Preflight
+
+For 04-11 through 04-18, retain the Phase 3 ancestry checks and preserve prior Phase 04 delivery. The observed topic baselines are API `agent-phase4-physiotherapy-api` at `55d908744669562f3bd06828492fb2b519632b2d` and App `agent-phase4-physiotherapy-app` at `97feaa7f4c5a0fe1a81f9ae6b4eead6ad45257ea`. Verify those commits are ancestors of the chosen execution heads and record actual commits and absolute worktree paths. For command examples in the table, use the verified paths in place of sibling placeholders.
+
+04-15-SUMMARY records the verified API worktree, source commit, tarball path, package version, SHA-256 and SHA-512 SRI. Before App tests or typecheck, 04-16 installs that digest-verified package in a disposable App copy and builds with it. Record both absolute execution paths, source commits, approved source diff digest and installed artifact provenance in 04-16-SUMMARY for 04-18. Use the same `PHASE04_API_DIR` and `PHASE04_APP_DIR` for 04-18, which rechecks the provenance and records the updated cumulative App source digest and regression results in 04-18-SUMMARY. Verify that updated handoff and exact installed client before 04-17 startup. Published registry evidence is recorded after separate authorization in `04-15-RELEASE.json`.
+
+Confirm Docker/Testcontainers, available loopback ports and Chromium. The harness uses a disposable migrated PostgreSQL, synthetic seeded prerequisites, injected identity and private storage adapters, and an ephemeral synthetic client document key. Vite excludes dotenv and inherited origin/proxy settings. Verify resolved loopback origin and upstream before entering credentials. Check guarded SPA navigation after login in both transport modes and assert direct HTML independently in a fresh browser context.
 
 ## Wave 0 Coverage Required Before GREEN
 
@@ -84,6 +107,7 @@ Before executing any plan, prepare the integrated Phase 3 API and App worktrees 
 | D-20 | Same-chain effective successor keeps null expiry; future/out-of-scope rows do not. Original IDs remain immutable. An unrenewed lapse has an exclusive cutoff even for an open draft. | 04-01, 04-08, 04-02, 04-05, 04-06, 04-10 |
 | D-21 | SDK doubles and isolated storage prove private scope-bound S3 put and 300-second signed GET after fresh authorization and successful audit. Exactly 10,000,000 bytes is allowed; one more or invalid PDF is rejected before storage. | 04-04, 04-09, 04-05, 04-07 |
 | D-22 | Product Overview, Core Flows, Operational Flows and Interface Architecture distinguish standalone from offer-backed origin. Existing scoped Agenda standalone cancellation emits one entitlement with persisted standalone origin, cause and cancellation instant. Unit-local calendar month, including month-end clamp, defines cutoff. Accept before cutoff and deny exactly at or after, including stale drafts, with no slot or use mutation and no offer, chain, finance or conversion. | 04-01, 04-08, 04-02, 04-05, 04-06, 04-10 |
+| D-23 | At scheduled end, authorized reception or an existing authorized attendance role may preview and record first absence. After end, only an effective administrator may preview or record it through the inclusive unit-local seven-day cutoff, with nonblank justification required on write. Test missing reason, cutoff and stale preview, actual notice and reason in both histories, formal correction for previously recorded attendance, and the server-indicated UI requirement. | 04-12, 04-15, 04-16, 04-17 |
 
 ## Plan and Gate Map
 
@@ -92,26 +116,37 @@ Before executing any plan, prepare the integrated Phase 3 API and App worktrees 
 | 1 | 04-01 Agenda contract | Agenda scheduling, guarded context read and availability contract, generated drift, persistence approval and D-17/D-20/D-22 normative consistency | ⬜ pending |
 | 2 | 04-08 Agenda eligibility | Existing guarded Agenda routes and rollback, shared context operation subject scope and IANA zone, sole active offer or typed overlap, D-14 server boundary, additive 0013 migration and regression checks | ⬜ pending |
 | 3 | 04-02 operational lifecycle | Operational contract and drift, distinct ordinary attendance, absence preview, authorized client and occurrence history and status matrix, justified D-02 grant with pending linked draft and reception denial, actual Agenda cancellation, D-17/D-20/D-22 expiry and separate audited consumption reversal | ⬜ pending |
-| 4 | 04-03 clinical boundary | Clinical slice contract and drift, additive 0014 test migration, scoped after-registration workflows, singleton and append-only history tests | ⬜ pending |
+| 4 | 04-03 clinical boundary | Clinical slice contract and drift, additive 0015 test migration, scoped after-registration workflows, singleton and append-only history tests | ⬜ pending |
 | 5 | 04-04 signed-PDF contract | All three signed-PDF contracts and generated drift, blocking AWS SDK provenance and private storage configuration documentation | ⬜ pending |
 | 6 | 04-09 private signed PDFs | Verified SDK install and frozen lockfile, isolated S3/HTTP fake and SDK-double upload, external creation and private read | ⬜ pending |
 | 7 | 04-05 contract and immutable release | Full API gate, generated-client drift, human approval, verified exact publication and immutable release record | ⬜ pending |
 | 8 | 04-06 operational Web | Exact pin and frozen lockfile, real Agenda and registered-client entry points, time-bound remarcação, protected Confirmed, ordinary Present, previewed Absent, justified No-show in both authorized histories without a grant, authorized exception with mandatory reason and pending linked draft, reception denial | ⬜ pending |
 | 9 | 04-10 Agenda cancellation Web | Existing cancellation dialog, D-17/D-20 attribution, offer provenance and effective expiry, D-22 cancellation-based deadline, linked draft and typed stale denial | ⬜ pending |
 | 10 | 04-07 clinical Web | Client-context printing, clinical access, immutability, PDF pain/progress Playwright and Web gates | ⬜ pending |
+| 11 | 04-11 protected transport | Real HTTP preflight/denial and Vite forwarding RED/GREEN, including direct SPA navigation | ⬜ pending |
+| 11 | 04-12 post-end attendance | D-23 guarded first absence and preview, inclusive seven-day administrative bound, required post-end justification, actual notice time, correction and no-show boundaries | ⬜ pending |
+| 12 | 04-13 PDF structure | Xref Index and decoded length, real catalog resolution, malformed and truncated cases, exact 10 MB and no storage side effects on rejection | ⬜ pending |
+| 13 | 04-14 shared singleton anamnesis | Two-unit authorized read, guarded origin writes, private binding and negative tenant/link/permission cases | ⬜ pending |
+| 14 | 04-15 unit metadata and client | Guarded named-unit projection, canonical generated artifacts and local candidate provenance | ⬜ pending |
+| 15 | 04-16 active unit | Verified packed-client build before testing, named selection, logout/relogin cache isolation, stale registration and clinical actions | ⬜ pending |
+| 16 | 04-18 protected callbacks | Deferred booking, cancellation/history, replacement and clinical completions across unit switches and same-subject logout/relogin. Record intercepted RED/GREEN and cumulative source provenance. | ⬜ pending |
+| 17 | 04-17 integrated browser | Verified 04-18 handoff and loopback destinations, real login and bearer actions over CORS/proxy, stale-free SPA navigation, separate HTML check, booking/limit, absence and shared anamnesis | ⬜ pending |
 
 ## Multi-Source Coverage Audit
 
 | Source | Scope | Plans | Status |
 |---|---|---|---|
-| GOAL | ROADMAP Phase 04 scheduling, documentation and traceable daily reconciliation with separated facts | 04-01–04-10 | COVERED |
-| REQ | PHYSIO-01/02/03/04, with execution evidence in Requirements Traceability | 04-01–04-10 | COVERED |
+| GOAL | ROADMAP Phase 04 scheduling, documentation and traceable daily reconciliation with separated facts | 04-01–04-18 | COVERED |
+| REQ | PHYSIO-01 and PHYSIO-02 scheduling and limit gate | 04-01, 04-08, 04-05, 04-06, 04-11, 04-15–04-18 | COVERED |
+| REQ | PHYSIO-03 operational outcomes and history | 04-02, 04-06, 04-10–04-12, 04-15–04-18 | COVERED |
+| REQ | PHYSIO-04 restricted clinical, history and private document behavior | 04-03–04-05, 04-07, 04-09, 04-11, 04-13–04-18 | COVERED |
 | RESEARCH | Agenda/controller and effective eligibility transactions, unit-time locks and provenance | 04-01, 04-08, 04-02, 04-05, 04-06, 04-10 | COVERED |
 | RESEARCH | Separate attendance, consumption, reversal, replacement and audit history, correction authority and human attention | 04-02, 04-05, 04-06, 04-10 | COVERED |
 | RESEARCH | Registered-client clinical scope, fixed form and print, one primary progress, immutable addenda and dated pain baseline/history | 04-03, 04-05, 04-07 | COVERED |
 | RESEARCH | Isolated private S3 SDK, bounded PDF DTO/parser, provenance, 300-second GET and audit, deployment separation | 04-04, 04-09, 04-05, 04-07 | COVERED |
 | RESEARCH | Contract-first OpenAPI slices, generated types, integrated release validation, matching immutable publication, exact Web pin, accessible context and deterministic/manual evidence | 04-01–04-10 | COVERED |
-| CONTEXT | D-01 through D-22, each mapped to executable evidence in Locked Decision Traceability | 04-01–04-10 | COVERED |
+| RESEARCH | Gap findings for real transport, absence windows, PDF structural admission, singleton unit read, protected scope and real integration | 04-11–04-18 | COVERED |
+| CONTEXT | D-01 through D-23, each mapped to executable evidence in Locked Decision Traceability | 04-01–04-18 | COVERED |
 
 ## Manual Judgment Boundaries
 
@@ -127,8 +162,11 @@ Before executing any plan, prepare the integrated Phase 3 API and App worktrees 
 - [ ] Integrated API and App Phase 3 dev baselines, actual execution branches and worktree paths are verified and recorded before any implementation command.
 - [ ] Every RED test artifact has observed failing-before and GREEN-after results on isolated synthetic data.
 - [ ] Both additive migrations run through the disposable API migration gate. Regression tests prove no partial changes or bypass via direct Agenda operations.
-- [ ] The complete API and client-generation gates pass before approval and publication. The Web exact pin matches the immutable Plan 04-05 release record.
+- [ ] The complete API and client-generation gates pass before approval and publication. The replacement published Web pin matches the immutable 04-15 release record.
 - [ ] Web frozen install, Agenda and Physiotherapy Playwright regressions, typecheck and build pass. Observe the authorized exception, reception denial, linked draft, and justified No-show without a grant in both existing histories.
+- [ ] Record the 04-18 named intercepted RED/GREEN cases for unit switches and same-subject relogin. Observe old completion or cancellation, zero stale protected UI/cache effects, and fresh current-scope success with the final App source digest.
+- [ ] The dedicated 04-17 Chromium report shows eight passed cases, four per project, without skips. Record both exact paths, source and artifact provenance, resolved destinations, real POST login and bearer JSON, CORS preflight and proxy forwarding, client-side navigation without reload, separate direct HTML, and observed scheduling, attendance, authorization and shared clinical outcomes.
+- [ ] Record separately authorized publication in `04-15-RELEASE.json` and verify the exact Web registry pin and lock integrity against it. A verified local candidate can close the synthetic test gate while formal release sign-off remains pending.
 - [ ] The manual clinical, privacy, print, accessibility and operational wording judgments are recorded with synthetic examples. Live verification requires separate environment authorization.
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky.*

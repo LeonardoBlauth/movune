@@ -53,11 +53,11 @@
 
 ### Phase 4: Physiotherapy
 
-**Goal:** As an authorized clinic user, I want to schedule, document and reconcile individual Physiotherapy care against explicit eligibility and replacement rules, so that care stays traceable without implicit operational, clinical, or financial side effects.
+**Goal:** As a clinic user with authorization, I want to schedule, record attendance and preserve Physiotherapy care, so that operational and clinical facts remain traceable without implicit financial effects.
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 10/10 plans executed
+**Plans:** 10/18 plans executed
 
 Plans:
 **Wave 1**
@@ -100,12 +100,42 @@ Plans:
 
 - [x] 04-07-PLAN.md — Deliver protected client-context anamnesis, printing, PDF and session clinical workflows.
 
+**Wave 11**
+
+- [ ] 04-11-PLAN.md — Repair exact-origin CORS and the development API proxy for protected requests.
+- [ ] 04-12-PLAN.md — Implement the approved first-absence window, including justified administrator-only recording after end.
+
+**Wave 12** *(after Wave 11)*
+
+- [ ] 04-13-PLAN.md — Enforce structural admission and size limits for private signed PDFs.
+
+**Wave 13** *(after Wave 12)*
+
+- [ ] 04-14-PLAN.md — Resolve the singleton anamnesis in authorized linked units.
+
+**Wave 14** *(after Wave 13)*
+
+- [ ] 04-15-PLAN.md — Expose effective unit labels and assemble the versioned generated-client candidate.
+
+**Wave 15** *(after Wave 14)*
+
+- [ ] 04-16-PLAN.md — Carry explicit active-unit context across the protected Web workflows.
+
+**Wave 16** *(after Wave 15)*
+
+- [ ] 04-18-PLAN.md — Guard delayed booking, cancellation, history, replacement and clinical callbacks across session and unit changes.
+
+**Wave 17** *(after Wave 16)*
+
+- [ ] 04-17-PLAN.md — Run the integrated Chromium, API and disposable-database gate.
+
 **Success Criteria:**
 
 1. Shared Agenda creates, repeats and moves eligible individual offer-backed or authorized standalone appointments. The Web makes ordinary remarcação unavailable starting at the scheduled start using the API decision. A rejected confirmation or move preserves the original state.
 2. The API derives the sole applicable offer, rejects inconsistent overlap with a typed result, and blocks final confirmation when effective consequences fully allocate the frequency or credits.
 3. Explicit attendance confirmation records Pending to Confirmed without consumption, clinical or financial consequences. Attendance, absence, no-show, consumption reversal and Agenda-triggered replacement preserve justification and history, including the one-month cutoff for clinic- or professional-cancelled standalone visits. A justified No-show appears in both authorized histories without an entitlement when no grant was made. Only the responsible professional or an authorized administrator can grant a late-absence or No-show exception, which requires a justification and yields a pending entitlement with a linked-draft action.
 4. After registration, an authorized clinician can maintain one initial anamnesis with filled or blank printing and private signed-PDF upload/read; one primary progress per session and pain baseline/history remain traceable through addenda and snapshots.
+5. After the scheduled end, an effective administrator can preview and record the first Physiotherapy absence with justification through the inclusive unit-local seven-calendar-day cutoff. The consequence uses the actual notice time, and changes to existing attendance use formal correction.
 
 ### Phase 5: Pilates
 
