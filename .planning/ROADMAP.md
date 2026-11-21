@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 12/18 plans executed
+**Plans:** 13/18 plans executed
 
 Plans:
 **Wave 1**
@@ -107,7 +107,7 @@ Plans:
 
 **Wave 12** *(after Wave 11)*
 
-- [ ] 04-13-PLAN.md — Enforce structural admission and size limits for private signed PDFs.
+- [x] 04-13-PLAN.md — Enforce structural admission and size limits for private signed PDFs.
 
 **Wave 13** *(after Wave 12)*
 

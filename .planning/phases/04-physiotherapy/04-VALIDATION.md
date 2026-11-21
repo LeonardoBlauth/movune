@@ -125,7 +125,7 @@ Confirm Docker/Testcontainers, available loopback ports and Chromium. The harnes
 | 10 | 04-07 clinical Web | Client-context printing, clinical access, immutability, PDF pain/progress Playwright and Web gates | ⬜ pending |
 | 11 | 04-11 protected transport | Real HTTP preflight/denial and Vite forwarding RED/GREEN, including direct SPA navigation | ✅ seven API tests and nine Vite tests passed |
 | 11 | 04-12 post-end attendance | D-23 guarded first absence and preview, inclusive seven-day administrative bound, required post-end justification, actual notice time, correction and no-show boundaries | ✅ 112 focused API tests and 241 full API tests passed. Browser gate pending in 04-17. |
-| 12 | 04-13 PDF structure | Xref Index and decoded length, real catalog resolution, malformed and truncated cases, exact 10 MB and no storage side effects on rejection | ⬜ pending |
+| 12 | 04-13 PDF structure | Xref Index and decoded length, real catalog resolution, malformed and truncated cases, exact 10 MB and no storage side effects on rejection | ✅ 158 focused and 289 full API tests passed. Integrated Chromium remains in 04-17. |
 | 13 | 04-14 shared singleton anamnesis | Two-unit authorized read, guarded origin writes, private binding and negative tenant/link/permission cases | ⬜ pending |
 | 14 | 04-15 unit metadata and client | Guarded named-unit projection, canonical generated artifacts and local candidate provenance | ⬜ pending |
 | 15 | 04-16 active unit | Verified packed-client build before testing, named selection, logout/relogin cache isolation, stale registration and clinical actions | ⬜ pending |
