@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 10/18 plans executed
+**Plans:** 11/18 plans executed
 
 Plans:
 **Wave 1**
@@ -102,7 +102,7 @@ Plans:
 
 **Wave 11**
 
-- [ ] 04-11-PLAN.md — Repair exact-origin CORS and the development API proxy for protected requests.
+- [x] 04-11-PLAN.md — Repair exact-origin CORS and the development API proxy for protected requests.
 - [ ] 04-12-PLAN.md — Implement the approved first-absence window, including justified administrator-only recording after end.
 
 **Wave 12** *(after Wave 11)*

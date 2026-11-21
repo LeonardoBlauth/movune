@@ -123,7 +123,7 @@ Confirm Docker/Testcontainers, available loopback ports and Chromium. The harnes
 | 8 | 04-06 operational Web | Exact pin and frozen lockfile, real Agenda and registered-client entry points, time-bound remarcação, protected Confirmed, ordinary Present, previewed Absent, justified No-show in both authorized histories without a grant, authorized exception with mandatory reason and pending linked draft, reception denial | ⬜ pending |
 | 9 | 04-10 Agenda cancellation Web | Existing cancellation dialog, D-17/D-20 attribution, offer provenance and effective expiry, D-22 cancellation-based deadline, linked draft and typed stale denial | ⬜ pending |
 | 10 | 04-07 clinical Web | Client-context printing, clinical access, immutability, PDF pain/progress Playwright and Web gates | ⬜ pending |
-| 11 | 04-11 protected transport | Real HTTP preflight/denial and Vite forwarding RED/GREEN, including direct SPA navigation | ⬜ pending |
+| 11 | 04-11 protected transport | Real HTTP preflight/denial and Vite forwarding RED/GREEN, including direct SPA navigation | ✅ seven API tests and nine Vite tests passed |
 | 11 | 04-12 post-end attendance | D-23 guarded first absence and preview, inclusive seven-day administrative bound, required post-end justification, actual notice time, correction and no-show boundaries | ⬜ pending |
 | 12 | 04-13 PDF structure | Xref Index and decoded length, real catalog resolution, malformed and truncated cases, exact 10 MB and no storage side effects on rejection | ⬜ pending |
 | 13 | 04-14 shared singleton anamnesis | Two-unit authorized read, guarded origin writes, private binding and negative tenant/link/permission cases | ⬜ pending |

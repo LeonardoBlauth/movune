@@ -3,16 +3,16 @@ gsd_state_version: 1.0
 milestone: V1
 current_phase: 4
 current_phase_name: Physiotherapy
-status: verifying
-stopped_at: Completed 04-07-PLAN.md
-last_updated: "2026-11-20T18:19:12.878Z"
+status: executing
+stopped_at: Completed 04-11-PLAN.md
+last_updated: "2026-11-21T01:05:00.709Z"
 last_activity: 2026-11-20
-state_head: c11e00967509755b037add75243a35fb55ca8d81
+state_head: b7a6d8817c5ea62406d4cb05986f492e3c4314bc
 progress:
   total_phases: 7
   completed_phases: 1
-  total_plans: 52
-  completed_plans: 41
+  total_plans: 60
+  completed_plans: 42
   percent: 14
 ---
 
@@ -28,11 +28,11 @@ See: `.planning/PROJECT.md` (updated 2026-11-09)
 ## Current Position
 
 Phase: 4 of 7 (Physiotherapy)
-Plan: 10 of 10 in current phase
-Status: Ready for verification
+Plan: 11 of 18 in current phase
+Status: Ready to execute
 Last activity: 2026-11-20
 
-Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 10 of 10 plans executed.
+Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4 has 11 of 18 plans executed.
 
 - Observed implementation evidence covers the secure API/Web foundation and the administrative client foundation.
 - Phase 2 requirements were reconciled on 2026-11-15 from observed API and Web validation.
@@ -47,10 +47,11 @@ Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4
 - Phase 4 Plan 04-06 verified the Web pin, protected scheduling, attendance, scoped history and replacement decisions on `agent-phase4-physiotherapy-app`. The frozen install, typecheck, build and 30 Chromium tests passed. Aggregate requirements still await the remaining Web plans and phase verification.
 - Phase 4 Plan 04-10 verified protected Agenda cancellation, API-derived offer and standalone replacement deadlines, and final linked booking on `agent-phase4-physiotherapy-app` at `a1c228e`. Typecheck, build and 37 Chromium tests passed.
 - Phase 4 Plan 04-07 verified protected anamnesis, printing, immutable evolution and pain history, and private signed PDFs on `agent-phase4-physiotherapy-app` at `97feaa7`. The frozen install, typecheck, build and 50 Chromium regression cases passed. Synthetic review covered keyboard navigation, print layouts and reflow at 200% text size.
+- Phase 4 Plan 04-11 verified exact-origin bearer preflight and the local Vite proxy on API `0b1f7a0` and App `7b7bf67`. Seven API session and nine Vite proxy tests passed.
 
 ## Next Action
 
-Phase 4 verification and the manual judgment boundaries in `04-VALIDATION.md` remain pending. The global Physiotherapy requirements await phase sign-off.
+Plan 04-12 is next. The real browser and API gate in 04-17 and the manual judgment boundaries in `04-VALIDATION.md` remain pending. The global Physiotherapy requirements await phase sign-off.
 
 ## Constraints to Preserve
 
@@ -60,12 +61,12 @@ Phase 4 verification and the manual judgment boundaries in `04-VALIDATION.md` re
 - Do not turn UI visibility into authorization.
 
 ---
-*Last updated 2026-11-20 after Plan 04-07 completion.*
+*Last updated 2026-11-20 after Plan 04-11 completion.*
 
 ## Session
 
-**Last session:** 2026-11-20T18:18:34.979Z
-**Stopped at:** Completed 04-07-PLAN.md
+**Last session:** 2026-11-21T01:05:00.493Z
+**Stopped at:** Completed 04-11-PLAN.md
 **Resume file:** None
 
 ## Performance Metrics
@@ -82,6 +83,7 @@ Phase 4 verification and the manual judgment boundaries in `04-VALIDATION.md` re
 | Phase 04 P06 | 29min | 3 tasks | 17 files |
 | Phase 04 P10 | 14min | 2 tasks | 5 files |
 | Phase 04 P07 | 27min | 3 tasks | 9 files |
+| Phase 04 P11 | 7min | 2 tasks | 6 files |
 
 ## Decisions
 
@@ -102,3 +104,4 @@ Phase 4 verification and the manual judgment boundaries in `04-VALIDATION.md` re
 - [Phase 04]: A replacement draft opens the existing Agenda dialog with the scoped identifier returned by the generated draft operation.
 - [Phase 04]: The cancellation result identifies affected appointments for refresh. The refreshed operational context supplies the effective replacement and canonical time zone.
 - [Phase 04]: Clinical views require scoped API results. A signed PDF is opened after fresh authorization and an HTTPS/expiry check, then the app discards its access data.
+- [Phase 04]: Credentialed CORS requires an exact configured Web origin. The Vite development upstream override accepts HTTP loopback origins.
