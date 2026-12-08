@@ -57,7 +57,7 @@
 **Mode:** mvp
 **Requirements:** PHYSIO-01, PHYSIO-02, PHYSIO-03, PHYSIO-04
 
-**Plans:** 17/18 plans executed
+**Plans:** 23/23 plans executed
 
 Plans:
 **Wave 1**
@@ -127,7 +127,21 @@ Plans:
 
 **Wave 17** *(after Wave 16)*
 
-- [ ] 04-17-PLAN.md — Run the integrated Chromium, API and disposable-database gate.
+- [x] 04-17-PLAN.md — Retained observed local integration and completed durable App promotion after 04-23 and authorized publication.
+- [x] 04-19-PLAN.md — Validate PDF token types, filter parameters and predictors on both signed upload routes.
+- [x] 04-21-PLAN.md — Recheck and lock effective selected-unit authority in audited client-document reveal.
+
+**Wave 18** *(after 04-19)*
+
+- [x] 04-20-PLAN.md — Keep prior finalized attendance on the formal correction path after reopening.
+
+**Wave 19** *(after 04-20)*
+
+- [x] 04-22-PLAN.md — Admit supported linearized PDFs through bounded Annex F xref validation.
+
+**Wave 20** *(after 04-21 and 04-22)*
+
+- [x] 04-23-PLAN.md — Validate signed PDF bytes before write locks, reauthorize reservation and rerun integration against the corrected API.
 
 **Success Criteria:**
 
@@ -135,7 +149,7 @@ Plans:
 2. The API derives the sole applicable offer, rejects inconsistent overlap with a typed result, and blocks final confirmation when effective consequences fully allocate the frequency or credits.
 3. Explicit attendance confirmation records Pending to Confirmed without consumption, clinical or financial consequences. Attendance, absence, no-show, consumption reversal and Agenda-triggered replacement preserve justification and history, including the one-month cutoff for clinic- or professional-cancelled standalone visits. A justified No-show appears in both authorized histories without an entitlement when no grant was made. Only the responsible professional or an authorized administrator can grant a late-absence or No-show exception, which requires a justification and yields a pending entitlement with a linked-draft action.
 4. After registration, an authorized clinician can maintain one initial anamnesis with filled or blank printing and private signed-PDF upload/read; one primary progress per session and pain baseline/history remain traceable through addenda and snapshots.
-5. After the scheduled end, an effective administrator can preview and record the first Physiotherapy absence with justification through the inclusive unit-local seven-calendar-day cutoff. The consequence uses the actual notice time, and changes to existing attendance use formal correction.
+5. After the scheduled end, an effective administrator can preview and record the first Physiotherapy absence with justification through the inclusive unit-local seven-calendar-day cutoff. The consequence uses the actual notice time. Prior Absent, No-show or Present history keeps later changes to Absent on the formal correction path even after reopening.
 
 ### Phase 5: Pilates
 

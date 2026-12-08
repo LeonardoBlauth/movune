@@ -57,7 +57,7 @@ Progress: [█░░░░░░░░░] 14% (1 of 7 phases verified). Phase 4
 
 ## Next Action
 
-Plan 04-17 is next. Its real browser and API gate uses the verified disposable App, cumulative source manifest and exact client recorded in `04-18-SUMMARY.md`. Registry publication, the manual judgment boundaries in `04-VALIDATION.md` and global Physiotherapy sign-off remain pending.
+The automated Phase 04 delivery and durable App promotion are complete. The next Phase 04 action is the explicitly separate manual clinical, privacy, accessibility and operational-wording review recorded in `04-VALIDATION.md`; it is required for global Physiotherapy sign-off.
 
 ## Constraints to Preserve
 
