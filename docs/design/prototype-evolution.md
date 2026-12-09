@@ -51,10 +51,38 @@ The product name changed from FisioFlow to Movune after the core scheduling and 
 
 The prototype adopted the Movune name, circular M concept, teal palette and updated typography across the shared shell, Dashboard, Schedule, Patients and Patient profile. The Dashboard shifted toward today's operation, and schedule cards separated service from appointment status. The first application exposed new visual issues that were refined afterward.
 
-## Current Movune prototype
+## Latest Movune prototype before the reconstruction decision
 
 Review of the first branded screens led to a quieter dark theme, persistent compact logo, hover expansion for the desktop sidebar, a visually integrated top bar and consistent add-action colors. Spacing and logo alignment were corrected across the shell.
 
 The appearance menu now presents theme and text size as selectable cards. Density was removed, and the text scales were increased enough to produce meaningful differences. Overlays close predictably through outside click, backdrop or `Esc` while preserving interaction inside them.
 
-The current prototype remains a navigable simulation of Dashboard, Schedule, Patients and Patient profile. Other planned modules are represented as future areas, and no claim is made that all 84 planned surfaces, backend persistence or live integrations are implemented.
+At that point, the prototype remained a navigable simulation of Dashboard, Schedule, Patients and Patient profile. Other planned modules were represented as future areas, and no claim was made that all 84 planned surfaces, backend persistence or live integrations were implemented.
+
+## Visual Direction v2 and prototype reconstruction baseline
+
+[Visual Direction v2](./visual-direction.pdf) later became the consolidated visual reference for reconstruction. It preserves relevant lessons from the earlier prototype while establishing a new baseline: calm at rest, fast in interaction, soft in form, functionally dense and guided by contextual motion.
+
+Dashboard v2 is the pilot screen and canonical reference for the visual language. Its desktop and mobile compositions should be validated before several reconstruction fronts begin. Agenda follows as the interaction-language laboratory, where contextual actions, popovers, drawers, conflicts and operational rhythm can be evaluated without assuming that any particular interaction, including drag-and-drop, is already implemented or approved for production.
+
+The guiding reconstruction sequence is:
+
+```text
+Dashboard → Agenda → Patient workspace → Clinical workspace → Finance → Remaining areas
+```
+
+Each subsequent surface should inherit the geometry, surface hierarchy, typography, spacing, feedback and interaction layers already validated in the preceding work. The sequence guides visual and interaction consistency; it does not expand V1 scope or assert that every surface will be implemented at once.
+
+The earlier navigable prototype remains a historical record and a source of product and interaction lessons, not the definitive visual or functional architecture. Reconstruction must follow the current model of organization and selected clinic or unit, enabled modules and integrations, effective permissions and user responsibilities.
+
+### Reference responsibilities
+
+| Classification | Source |
+| --- | --- |
+| Canonical visual reference | [Visual Direction v2](./visual-direction.pdf) |
+| Brand foundations | [Brand foundations](./brand-foundations.md) |
+| Surface and navigation architecture | [Interface architecture](../product/interface-architecture.md) |
+| Product flows and rules | [Product overview](../product/product-overview.md) and [product flows](../product/core-flows.md) |
+| Historical record | the earlier navigable prototype and this evolution document |
+
+The PDF is a design reference, not an implementation artifact. Reconstruction does not promise drag-and-drop, automations, active integrations, a native application or completion of the broader surface inventory. External products studied during visual exploration remain learning references only and must not be copied into the Movune identity.

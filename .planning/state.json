@@ -1,0 +1,12 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": "V1",
+  "phases": [],
+  "next": {
+    "command": "/gsd:progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 4 of 7 · 14% · executing"
+  },
+  "updated_at": "2026-11-21T14:48:48.482Z"
+}

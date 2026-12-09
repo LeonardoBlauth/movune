@@ -1,0 +1,27 @@
+{
+  "package": "@leonardoblauth/movune-api-client",
+  "version": "0.1.11-physiotherapy.0",
+  "releasedFrom": {
+    "branch": "dev",
+    "commit": "2064ca931efd310caa08b8776ed3d8ea513c1b8b",
+    "tree": "595774e477a81f05fd57140423078a17c8bbeddc",
+    "tag": "api-client-v0.1.11-physiotherapy.0",
+    "tagObject": "ca23e1d1f4d1de2ae489906e63d24729cbc112b2"
+  },
+  "publication": {
+    "workflow": "https://github.com/LeonardoBlauth/movune-api/actions/runs/48142893403",
+    "registry": "https://npm.pkg.github.com",
+    "tarball": "https://npm.pkg.github.com/download/@leonardoblauth/movune-api-client/0.1.11-physiotherapy.0/5ea2b830535092b79e24b0580e697d05bea74134",
+    "integrity": "sha512-F/Q5hmFFmcXVqOiBN6TSWgwcgMHbOHJxIa9cCTyGwUEHMbxLXJlINiLeVCuah/dAhsQkTmktVzPYeAgDsHIlKQ=="
+  },
+  "contentVerification": {
+    "canonical": "registry SRI plus SHA-256 of the decompressed tar payload",
+    "tarPayloadSha256": "ca97ff6f2214958570217c5a71b175e60a7458d514801d957f9f5a9faeaa04ef",
+    "rawGzipArchivesEqual": false,
+    "reason": "The registry archive and the locally packed archive have identical decompressed TAR payloads and entries, but differ in gzip encapsulation/compression bytes."
+  },
+  "supersedes": {
+    "candidateVersion": "0.1.10-physiotherapy.0",
+    "reason": "The candidate was never published; the approved registry release uses the next immutable version."
+  }
+}

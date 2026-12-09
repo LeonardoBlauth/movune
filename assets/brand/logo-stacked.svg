@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" role="img" aria-labelledby="title desc">
+  <title id="title">Movune</title><desc id="desc">Versão empilhada da marca Movune.</desc>
+  <g transform="translate(86 10)" fill="none" stroke="#0F9F8F" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"><path d="M98 39A49 49 0 1 0 98 89L81 48 64 78 47 48 30 89"/></g>
+  <text x="150" y="220" text-anchor="middle" fill="#18201E" font-family="Manrope, Arial, sans-serif" font-size="66" font-weight="800" letter-spacing="-4">movune</text>
+</svg>
